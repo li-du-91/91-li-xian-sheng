@@ -596,3 +596,474 @@ docker compose -f docker/docker-compose.yaml up -d   # MySQL/Redis/MinIO
 | 对象存储 | 未涉及 | 新增 MinIO（知识库文档） |
 | 前端对接 | 待对接 | 已对接（`VITE_USE_MOCK=false`） |
 | 待规划 | — | 明确标注 Conversations / Analytics |
+
+---
+
+## 十一、RBAC 权限模块（V2 增量需求）
+
+> 本章为 V2 增量：在正文已实现的 11 个模块基础上，新增 RBAC（认证补全 + 授权）。
+> 现状缺口、需求、权限码清单、接口映射与验收标准见下。
+
+### 11.1 背景与目标
+
+#### 11.1.1 背景与现状缺口
+
+经代码盘点（2026-12-17 实测），V1 平台存在系统性的安全控制缺口：
+
+1. **认证未全覆盖**：登录链路（验证码 + 密码 + JWT）已实现，`get_current_user` 依赖也已存在，但**仅挂在 `/users/me` 与知识库文档上传两个接口**上。用户/角色/权限的 CRUD，以及 provider/model/prompt/tool/agent/knowledge 的绝大多数接口**没有任何认证**，未登录请求可直接调用。
+2. **授权完全空白**：全 `src/` 无任何权限校验逻辑；`is_superuser` 字段存在但从未被使用。`users → roles → permissions` 仅有数据模型与 CRUD，没有"拦截"这一环。
+3. **认证/授权错误码未对齐**：后端 `BizException` 统一返回 HTTP 200（错误码放 body），而前端仅对 **HTTP 401** 做跳登录处理，二者未对齐，导致 token 过期无法正确触发跳转。
+
+#### 11.1.2 目标
+
+1. **认证**：登录能力沿用，接口鉴权覆盖到所有需要保护的接口。
+2. **授权**：实现权限码级 RBAC，采用**默认拒绝**策略，落地"判断某用户是否有操作某资源的权限"。
+3. **前端**：登录后按用户权限渲染侧边栏菜单（轻量级动态权限）。
+4. **预留**：智能助手章节（本期不设计、不实现）。
+
+#### 11.1.3 非目标（本期不做）
+
+- 智能助手功能本身（仅预留定位与 backlog）
+- 按钮级前端权限
+- 行级/数据级权限（data-level / row-level security）
+- 多租户、组织架构级权限
+- OAuth / SSO / 第三方登录 / MFA
+- 细粒度操作审计（本期仅保证权限拦截，审计日志对接留待后续）
+
+#### 11.1.4 反目标（避免）
+
+- 不做"登录即放行"的宽松策略（会使权限码形同虚设）
+- 不破坏现有业务模型与前端页面结构（RBAC 以**叠加**方式落地，不改接口路径与响应结构）
+
+---
+
+### 11.2 术语与模型
+
+| 术语 | 定义 |
+|---|---|
+| RBAC | 基于角色的访问控制（Role-Based Access Control） |
+| 认证（Authentication） | 验证"你是谁"：登录 + 签发/校验 JWT |
+| 授权（Authorization） | 判断"你能做什么"：校验用户是否拥有某权限码 |
+| 权限码（Permission Code） | 最小授权单元，格式 `模块:动作`，如 `agent:create` |
+| 角色（Role） | 权限码的集合，如 `admin`、`editor` |
+| 用户（User） | 拥有若干角色；有效权限 = 其所有角色权限码的**并集** |
+
+模型关系（沿用现有，无需改表）：
+
+```
+User ──M:N──> Role ──M:N──> Permission(code)
+     (user_roles)     (role_permissions)
+```
+
+---
+
+### 11.3 现状盘点（代码实测）
+
+| 模块 | 路由前缀 | 当前认证 | 当前授权 |
+|---|---|---|---|
+| auth | `/auth` | 公开（登录本身） | 无 |
+| captcha | `/captcha` | 公开 | 无 |
+| user | `/users` | 仅 `/users/me` | 无 |
+| role | `/roles` | 无 | 无 |
+| permission | `/permissions` | 无 | 无 |
+| provider | `/providers` | 无 | 无 |
+| model | `/models` | 无 | 无 |
+| prompt | `/prompts` | 无 | 无 |
+| knowledge | `/knowledge-bases` | 仅文档上传 | 无 |
+| tool | `/tools` | 无 | 无 |
+| agent | `/agents` | 无 | 无 |
+
+> 结论：**认证需补全，授权从零建设**。
+
+---
+
+### 11.4 需求详述
+
+#### 11.4.1 认证（复用 + 补全）
+
+1. **登录流程沿用**：验证码 + 用户名密码 → 签发 JWT（HS256）。
+2. **会话有效期**：本期采用**硬过期**方案——到期强制重新登录；过期时长抽到配置项（`ACCESS_TOKEN_EXPIRE_MINUTES`，默认可调，如 8 小时）。refresh token / 滑动续期列为遗留。
+2. **接口鉴权补全**：除公开白名单外，所有 `/api/v1/*` 接口要求登录。
+3. **公开白名单**：
+   - `POST /api/v1/auth/login`
+   - `GET /api/v1/captcha`、`POST /api/v1/captcha`（验证）
+   - `GET /health`
+4. **鉴权依赖**：复用 `get_current_user`；受保护 router 统一挂载 `dependencies=[Depends(get_current_user)]`。
+5. **三层接口模型**（核心约定）：
+
+| 层级 | 定义 | 示例 |
+|---|---|---|
+| 公开接口 | 无需登录 | `/auth/login`、`/captcha/*`、`/health` |
+| 仅需登录（auth-only） | 任何登录用户可访问，无需权限码 | `/users/me`、`/users/me/permissions` |
+| 需权限码（permission-required） | 声明所需权限码，校验通过方可访问 | 其余全部接口 |
+
+#### 11.4.2 授权（权限码级 + 默认拒绝）
+
+1. 新增依赖 `require_permission(code: str)`。
+2. **校验流程**：
+   1. 先经 `get_current_user`（未登录 → 401）；
+   2. `is_superuser == True` → 直接放行（绕过权限码校验）；
+   3. 否则取用户权限码集合（`roles → permissions` 的 `code` 并集），包含 `code` → 放行，否则 → 403。
+3. **默认拒绝**：属于受保护命名空间、但既未声明 `auth-only` 也未声明 `require_permission` 的接口，视为漏标注，必须被拦截。落地为**三层机制**：
+   - **认证层（运行时）**：受保护 router 统一挂 `get_current_user`，未登录 → 401。
+   - **授权层（运行时）**：各接口显式声明 `require_permission(code)`，无权限 → 403。
+   - **默认拒绝兜底（启动时）**：启动时路由自检（枚举全部 `/api/v1/*` 路由，校验每个受保护路由均声明了权限码或处于 auth-only / 公开白名单）；凡漏标注 → **启动失败（fail-fast）并明确报错**，杜绝"漏标注即放开"。
+4. **权限码来源与性能**：`User.roles → Role.permissions` 已 `lazy="selectin"` 立即加载，校验为内存操作，无额外 DB 查询。用户权限码的 Redis 缓存列为**可选优化**（本期不做）。
+
+#### 11.4.3 权限码体系
+
+1. **命名约定**：`模块:动作`，全小写；模块取现有模块名，动作取标准动作集。
+2. **标准动作**：`read`（列表 + 详情 + 搜索）、`create`、`update`、`delete`，及模块特有动作。
+3. **完整清单**见 **附录 A**（51 项）。
+
+#### 11.4.4 预置数据（种子）
+
+1. **权限码种子**：附录 A 全部 51 项写入 `permissions` 表（幂等）。
+2. **角色种子**：
+   - `admin` 角色（`code=admin`，名称"超级管理员"）：绑定全部 51 项权限码；
+   - `operator` 角色（`code=operator`，名称"运营人员"）：绑定全部 `*:read` 只读权限码。
+3. **用户**：现有演示账号 `admin` 设为 `is_superuser=True` 并绑定 `admin` 角色；如需非超管管理员，可另行创建绑定 `admin` 角色的账号。
+4. **普通用户默认无权限**，由管理员分配角色。
+5. **对现有 `init_data.py` 的改造（重要）**：
+   - 现有 `PERM_DEFS` 使用另一套 13 项旧编码（`user:list`、`role:list`、`agent:*`、`role:assign` 等），与附录 A 冲突。**以附录 A 的 51 项方案为准，整体替换旧编码**，并重写角色-权限绑定（`admin`→全部、`operator`→只读）。
+   - 现有 `seed_auth` 在「存在任意用户即 return」的幂等判断下，无法在已有库上补齐新权限码。**需重构为按实体分别幂等**（权限码/角色"不存在才插入、存在则补绑定"），确保已初始化库也能正确落库。
+   - 旧→新映射（供迁移参考）：`user:list→user:read`、`role:list→role:read`、`permission:list→permission:read`、`role:assign→user:assign_role` + `role:assign_permission`、`agent:*→agent 7 项`、`model:*→4 项`、`prompt:*→6 项`、`knowledge:*→10 项`、`tool:*→6 项`；`user:update` 因无对应接口而**废弃**。
+
+#### 11.4.5 前端动态权限（轻量版）
+
+1. 登录后拉取当前用户权限码集合（新增接口，见 5.3）。
+2. **侧边栏菜单**按权限码过滤：菜单项声明所需权限码，无权限则不渲染。
+   - 工作台 / 个人信息 / 设置等公共页为 auth-only，登录即可见；
+   - 各业务模块菜单映射到对应 `*:read` 权限码；
+   - 系统管理子菜单映射到 `user:read` / `role:read` / `permission:read`。
+3. 路由守卫沿用（未登录跳 `/login`）。
+4. **按钮级权限本期不做**。
+
+#### 11.4.6 智能助手（预留）
+
+- **定位**：平台内嵌 AI 助手，支持对话式完成 Agent 配置、知识库问答、平台操作引导等。
+- **本期**：仅记录定位 + 未来 backlog + 非目标，不设计 API/UI，不实现。
+- **未来 backlog（占位）**：自然语言交互、工具调用、上下文记忆、与平台各模块联动等（后续单独立项细化）。
+
+---
+
+### 11.5 接口契约
+
+#### 11.5.1 鉴权约定
+
+- 请求头：`Authorization: Bearer <token>`。
+- **错误码（本版统一后）**：
+
+| 场景 | HTTP 状态 | body | 前端行为 |
+|---|---|---|---|
+| 未登录 / token 失效 | 401 | `{"code": 401, "message": "...", "data": null}` | 清除 token，跳 `/login` |
+| 无权限 | 403 | `{"code": 403, "message": "无权限操作", "data": null}` | 提示"无权限"，不跳转 |
+| 其余业务错误 | 200 | `{"code": <业务码>, ...}` | 沿用现有逻辑 |
+
+#### 11.5.2 需要调整的错误处理
+
+- 现状：`BizException` 全局处理器统一返回 HTTP 200。
+- 本版：为认证/授权引入 HTTP 状态码。建议为 `BizException` 增加可选 `http_status` 字段（默认 200），认证用 401、授权用 403；或对认证/授权直接抛 FastAPI `HTTPException`。
+- 前端：`services/api/client.ts` 增加对 **HTTP 403** 的处理（提示"无权限操作"，不跳登录）。
+
+#### 11.5.3 新增接口
+
+| 接口 | 说明 | 权限 |
+|---|---|---|
+| `GET /api/v1/users/me/permissions` | 返回 `{ is_superuser: bool, permissions: string[] }`；`is_superuser=True` 时 `permissions` 返回全部权限码。供前端菜单渲染 | auth-only |
+
+> 说明：除上述接口外，**不新增其他业务接口**——RBAC 以在现有接口上叠加鉴权为主。
+
+---
+
+### 11.6 权限码 ↔ 接口映射
+
+完整映射见 **附录 B**。约定：
+
+- 每个"需权限码"接口声明**恰好一个**权限码；
+- `/users/me`、`/users/me/permissions` 为 auth-only；
+- 白名单接口无需声明。
+
+---
+
+### 11.7 数据模型变更
+
+| 项 | 变更 |
+|---|---|
+| 数据表 | **无新增**。现有 `users`/`roles`/`permissions`/`user_roles`/`role_permissions` 已满足 |
+| 数据 | 种子权限码（51 项）+ `admin`/`operator` 角色 |
+| JWT payload | 保持现状（`sub`/`username`/`email`）；授权每次从已加载的 `roles→permissions` 读取，不扩充 payload |
+
+---
+
+### 11.8 实施范围与阶段
+
+| 阶段 | 内容 |
+|---|---|
+| 阶段一：认证补全 | 受保护 router 统一挂 `get_current_user`；定义公开白名单；对齐 401 错误码 |
+| 阶段二：授权建设 | 新增 `require_permission` 依赖；逐接口声明权限码；启动时路由自检（默认拒绝兜底） |
+| 阶段三：种子数据 | 权限码种子 + `admin` 角色 + 幂等脚本 |
+| 阶段四：前端对接 | 动态菜单过滤；`/users/me/permissions` 接口；HTTP 403 处理 |
+| 阶段五：测试与验收 | 单元测试 + 接口鉴权测试 + 前端联调 + 验收 |
+
+---
+
+### 11.9 验收标准
+
+1. 未登录访问任一受保护接口 → 返回 401。
+2. 登录但无对应权限码访问"需权限码"接口 → 返回 403。
+3. `is_superuser=True` 账号可访问全部接口。
+4. 普通用户按"角色→权限"并集获得权限，越权访问被拦截。
+5. 前端菜单按用户权限正确渲染/隐藏。
+6. 公开接口（登录、验证码、健康检查）无需 token 可访问。
+7. 现有业务接口路径与响应结构不被破坏。
+8. 权限码种子与 `admin` 角色可重复执行（幂等）。
+
+---
+
+### 11.10 非功能需求
+
+- **安全**：JWT 密钥当前硬编码于 `jwt_utils.py`，建议迁至配置项（`SECRET_KEY`）——顺带项，非阻塞；密码 bcrypt、验证码防爆破沿用现有。
+- **性能**：权限校验为内存操作，无额外 DB 查询；不引入明显延迟。
+- **兼容**：不改变既有接口路径、请求/响应结构。
+
+---
+
+### 11.11 待定 / 遗留
+
+- 智能助手详细需求（后续单独立项）
+- 按钮级前端权限
+- 审计日志与 RBAC 打通
+- 用户权限码 Redis 缓存（性能优化项）
+- 用户编辑接口（重置密码 / 启停用，对应 `user:update` 权限码，需新增 `PUT /users/{id}`）
+- 超管提权（`is_superuser` 目前仅种子/DB 管理，无 API/UI）
+- 登录刷新机制（refresh token / 滑动续期，本期不做，列为后续）
+
+---
+
+### 附录 A：完整权限码清单（51 项）
+
+#### user（4）
+| 权限码 | 说明 |
+|---|---|
+| `user:read` | 查看用户列表 / 详情 / 搜索 |
+| `user:create` | 创建用户 |
+| `user:delete` | 删除用户 |
+| `user:assign_role` | 分配 / 撤销用户角色 |
+
+#### role（5）
+| 权限码 | 说明 |
+|---|---|
+| `role:read` | 查看角色 |
+| `role:create` | 创建角色 |
+| `role:update` | 编辑角色 |
+| `role:delete` | 删除角色 |
+| `role:assign_permission` | 分配 / 撤销角色权限 |
+
+#### permission（4）
+| 权限码 | 说明 |
+|---|---|
+| `permission:read` | 查看权限 |
+| `permission:create` | 创建权限 |
+| `permission:update` | 编辑权限 |
+| `permission:delete` | 删除权限 |
+
+#### provider（5）
+| 权限码 | 说明 |
+|---|---|
+| `provider:read` | 查看供应商列表 / 详情 |
+| `provider:create` | 创建供应商 |
+| `provider:update` | 编辑供应商 |
+| `provider:delete` | 删除供应商 |
+| `provider:test` | 测试供应商连接 |
+
+#### model（4）
+| 权限码 | 说明 |
+|---|---|
+| `model:read` | 查看模型列表 / 详情 |
+| `model:create` | 添加模型 |
+| `model:update` | 编辑模型 |
+| `model:delete` | 删除模型 |
+
+#### prompt（6）
+| 权限码 | 说明 |
+|---|---|
+| `prompt:read` | 查看 Prompt 列表 / 详情 / 版本 |
+| `prompt:create` | 创建 Prompt |
+| `prompt:update` | 编辑 Prompt |
+| `prompt:delete` | 删除 Prompt |
+| `prompt:publish` | 发布 Prompt 新版本 |
+| `prompt:rollback` | 回滚 Prompt 版本 |
+
+#### knowledge（10）
+| 权限码 | 说明 |
+|---|---|
+| `knowledge:read` | 查看知识库 / 文档 / 分段 |
+| `knowledge:create` | 创建知识库 |
+| `knowledge:update` | 编辑知识库 |
+| `knowledge:delete` | 删除知识库 |
+| `knowledge:config` | 更新分段 / 检索配置 |
+| `knowledge:document_upload` | 上传文档 |
+| `knowledge:document_delete` | 删除文档 |
+| `knowledge:document_retry` | 重试失败文档 |
+| `knowledge:segment_manage` | 编辑 / 删除分段 |
+| `knowledge:retrieval_test` | 检索测试 |
+
+#### tool（6）
+| 权限码 | 说明 |
+|---|---|
+| `tool:read` | 查看工具列表 / 详情 |
+| `tool:create` | 注册工具 |
+| `tool:update` | 编辑工具 |
+| `tool:delete` | 删除工具 |
+| `tool:enable` | 启用 / 禁用工具 |
+| `tool:test` | 测试工具 |
+
+#### agent（7）
+| 权限码 | 说明 |
+|---|---|
+| `agent:read` | 查看 Agent 列表 / 详情 / 版本 |
+| `agent:create` | 创建 Agent |
+| `agent:update` | 编辑 Agent |
+| `agent:delete` | 删除 Agent |
+| `agent:operate` | 启动 / 停止 Agent |
+| `agent:publish` | 发布 Agent 版本 |
+| `agent:rollback` | 回滚 Agent 版本 |
+
+---
+
+### 附录 B：接口 × 权限码映射总表
+
+> 前缀统一为 `/api/v1`。`—` 表示公开或 auth-only，无权限码。
+
+#### 公开 / auth-only
+| 方法 | 路径 | 层级 |
+|---|---|---|
+| POST | `/auth/login` | 公开 |
+| GET | `/captcha` | 公开 |
+| POST | `/captcha` | 公开 |
+| GET | `/health`（非 `/api/v1`） | 公开 |
+| GET | `/users/me` | auth-only |
+| GET | `/users/me/permissions` | auth-only（新增） |
+
+#### user
+| 方法 | 路径 | 权限码 |
+|---|---|---|
+| POST | `/users` | `user:create` |
+| GET | `/users/search` | `user:read` |
+| GET | `/users` | `user:read` |
+| GET | `/users/{id}` | `user:read` |
+| GET | `/users/{id}/roles` | `user:read` |
+| PUT | `/users/{id}/roles` | `user:assign_role` |
+| DELETE | `/users/{id}` | `user:delete` |
+
+#### role
+| 方法 | 路径 | 权限码 |
+|---|---|---|
+| POST | `/roles` | `role:create` |
+| GET | `/roles/search` | `role:read` |
+| GET | `/roles/` | `role:read` |
+| GET | `/roles/{id}` | `role:read` |
+| PUT | `/roles/{id}` | `role:update` |
+| DELETE | `/roles/{id}` | `role:delete` |
+| PUT | `/roles/{id}/permissions` | `role:assign_permission` |
+
+#### permission
+| 方法 | 路径 | 权限码 |
+|---|---|---|
+| POST | `/permissions` | `permission:create` |
+| GET | `/permissions/search` | `permission:read` |
+| GET | `/permissions/` | `permission:read` |
+| GET | `/permissions/{id}` | `permission:read` |
+| PUT | `/permissions/{id}` | `permission:update` |
+| DELETE | `/permissions/{id}` | `permission:delete` |
+
+#### provider
+| 方法 | 路径 | 权限码 |
+|---|---|---|
+| POST | `/providers` | `provider:create` |
+| GET | `/providers` | `provider:read` |
+| GET | `/providers/{id}` | `provider:read` |
+| PUT | `/providers/{id}` | `provider:update` |
+| DELETE | `/providers/{id}` | `provider:delete` |
+| POST | `/providers/{id}/test` | `provider:test` |
+
+#### model
+| 方法 | 路径 | 权限码 |
+|---|---|---|
+| POST | `/models` | `model:create` |
+| GET | `/models` | `model:read` |
+| GET | `/models/{id}` | `model:read` |
+| PUT | `/models/{id}` | `model:update` |
+| DELETE | `/models/{id}` | `model:delete` |
+
+#### prompt
+| 方法 | 路径 | 权限码 |
+|---|---|---|
+| POST | `/prompts` | `prompt:create` |
+| GET | `/prompts` | `prompt:read` |
+| GET | `/prompts/{id}` | `prompt:read` |
+| GET | `/prompts/{id}/versions` | `prompt:read` |
+| PUT | `/prompts/{id}` | `prompt:update` |
+| DELETE | `/prompts/{id}` | `prompt:delete` |
+| POST | `/prompts/{id}/publish` | `prompt:publish` |
+| POST | `/prompts/{id}/rollback` | `prompt:rollback` |
+
+#### knowledge
+| 方法 | 路径 | 权限码 |
+|---|---|---|
+| POST | `/knowledge-bases` | `knowledge:create` |
+| GET | `/knowledge-bases` | `knowledge:read` |
+| GET | `/knowledge-bases/{id}` | `knowledge:read` |
+| PUT | `/knowledge-bases/{id}` | `knowledge:update` |
+| PUT | `/knowledge-bases/{id}/config` | `knowledge:config` |
+| DELETE | `/knowledge-bases/{id}` | `knowledge:delete` |
+| POST | `/knowledge-bases/{id}/documents` | `knowledge:document_upload` |
+| GET | `/knowledge-bases/{id}/documents` | `knowledge:read` |
+| DELETE | `/knowledge-bases/{id}/documents/{doc_id}` | `knowledge:document_delete` |
+| POST | `/knowledge-bases/{id}/documents/{doc_id}/retry` | `knowledge:document_retry` |
+| GET | `/knowledge-bases/{id}/documents/{doc_id}/segments` | `knowledge:read` |
+| GET | `/knowledge-bases/{id}/segments` | `knowledge:read` |
+| PUT | `/knowledge-bases/{id}/segments/{seg_id}` | `knowledge:segment_manage` |
+| DELETE | `/knowledge-bases/{id}/segments/{seg_id}` | `knowledge:segment_manage` |
+| POST | `/knowledge-bases/{id}/retrieval-test` | `knowledge:retrieval_test` |
+
+#### tool
+| 方法 | 路径 | 权限码 |
+|---|---|---|
+| POST | `/tools` | `tool:create` |
+| GET | `/tools` | `tool:read` |
+| GET | `/tools/{id}` | `tool:read` |
+| PUT | `/tools/{id}` | `tool:update` |
+| DELETE | `/tools/{id}` | `tool:delete` |
+| POST | `/tools/{id}/enable` | `tool:enable` |
+| POST | `/tools/{id}/disable` | `tool:enable` |
+| POST | `/tools/{id}/test` | `tool:test` |
+
+#### agent
+| 方法 | 路径 | 权限码 |
+|---|---|---|
+| POST | `/agents` | `agent:create` |
+| GET | `/agents` | `agent:read` |
+| GET | `/agents/{id}` | `agent:read` |
+| GET | `/agents/{id}/versions` | `agent:read` |
+| PUT | `/agents/{id}` | `agent:update` |
+| DELETE | `/agents/{id}` | `agent:delete` |
+| POST | `/agents/{id}/start` | `agent:operate` |
+| POST | `/agents/{id}/stop` | `agent:operate` |
+| POST | `/agents/{id}/publish` | `agent:publish` |
+| POST | `/agents/{id}/rollback` | `agent:rollback` |
+
+---
+
+### 变更记录（RBAC 增量）
+
+#### 2026-12-17 — PRD V2：新增 RBAC 权限模块 + 智能助手预留
+
+- 经代码盘点，明确现状缺口（认证未全覆盖、授权空白、错误码未对齐）。
+- 确定 RBAC 方案：权限码级 + 默认拒绝；超管绕过；认证补全 + 授权建设。
+- 定义权限码命名约定与完整清单（51 项）、接口映射总表。
+- 定义预置数据（权限码种子 + `admin`/`operator` 角色）与三层接口模型。
+- 预留智能助手章节（定位 + backlog，不设计不实现）。
+- （构建者审查后澄清）权限码以 51 项方案替换旧 `init_data.py` 的 13 项编码并重构幂等种子；`user:update` 因无接口而废弃；`/users/me/permissions` 明确超管返回全量权限码；默认拒绝落地为"运行时鉴权 + 启动 fail-fast 自检"；会话有效期定为硬过期 + 时长可配置，刷新机制留后续。
+
