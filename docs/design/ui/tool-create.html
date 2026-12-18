@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>注册工具 · 辰光 Agent</title>
+<link rel="stylesheet" href="assets/chenguang.css">
+</head>
+<body data-page="tools">
+<div class="app">
+
+  <aside class="sidebar">
+    <div class="side-head">
+      <svg class="logo-mark" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <defs><linearGradient id="logoG" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse"><stop stop-color="#5C93F7"/><stop offset="1" stop-color="#1F5FD6"/></linearGradient></defs>
+        <rect width="40" height="40" rx="11" fill="url(#logoG)"/>
+        <circle cx="20" cy="16.5" r="6" fill="#FFFFFF" opacity="0.95"/>
+        <path d="M8 26.5h24" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round"/>
+        <path d="M9 31h14" stroke="#FFFFFF" stroke-opacity="0.55" stroke-width="2.2" stroke-linecap="round"/>
+      </svg>
+      <div>
+        <div class="logo-name">辰光<span>Agent</span></div>
+        <div class="logo-sub">AI PLATFORM</div>
+      </div>
+    </div>
+    <div class="side-body">
+      <div class="side-label">概览</div>
+      <a class="side-link" data-nav="dashboard" href="dashboard.html">
+        <svg class="ico icon" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+        <span>工作台</span>
+      </a>
+      <div class="side-label">业务管理</div>
+      <a class="side-link" data-nav="agents" href="agents.html">
+        <svg class="ico icon" viewBox="0 0 24 24"><rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 8V4.5"/><circle cx="12" cy="3.4" r="1"/><circle cx="9" cy="13.5" r="1.2"/><circle cx="15" cy="13.5" r="1.2"/><path d="M9.5 17h5"/></svg>
+        <span>Agent 管理</span>
+      </a>
+      <a class="side-link" data-nav="models" href="models.html">
+        <svg class="ico icon" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9.5" y="9.5" width="5" height="5" rx="1"/><path d="M9 3v3M15 3v3M9 18v3M15 18v3M3 9h3M3 15h3M18 9h3M18 15h3"/></svg>
+        <span>模型管理</span>
+      </a>
+      <div class="side-sub"><a data-nav="providers" href="providers.html">供应商管理</a></div>
+      <a class="side-link" data-nav="prompts" href="prompts.html">
+        <svg class="ico icon" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h6"/></svg>
+        <span>Prompt 管理</span>
+      </a>
+      <a class="side-link" data-nav="knowledge" href="knowledge.html">
+        <svg class="ico icon" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+        <span>知识库</span>
+      </a>
+      <a class="side-link" data-nav="tools" href="tools.html">
+        <svg class="ico icon" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/><circle cx="9" cy="6" r="2.2"/><circle cx="15" cy="12" r="2.2"/><circle cx="7" cy="18" r="2.2"/></svg>
+        <span>工具管理</span>
+      </a>
+      <div class="side-label">运营分析</div>
+      <a class="side-link" data-nav="conversations" href="conversations.html">
+        <svg class="ico icon" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H8l-5 5V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        <span>对话日志</span>
+      </a>
+      <a class="side-link" data-nav="analytics" href="analytics.html">
+        <svg class="ico icon" viewBox="0 0 24 24"><path d="M3 3v18h18"/><rect x="7" y="11" width="3" height="6" rx="1"/><rect x="12" y="7" width="3" height="10" rx="1"/><rect x="17" y="13" width="3" height="4" rx="1"/></svg>
+        <span>数据统计</span>
+      </a>
+      <div class="side-label">系统管理</div>
+      <a class="side-link" data-nav="users" href="system-users.html">
+        <svg class="ico icon" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        <span>用户管理</span>
+      </a>
+      <a class="side-link" data-nav="roles" href="system-roles.html">
+        <svg class="ico icon" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        <span>角色权限</span>
+      </a>
+      <a class="side-link" data-nav="permissions" href="system-permissions.html">
+        <svg class="ico icon" viewBox="0 0 24 24"><circle cx="7.5" cy="15.5" r="4.5"/><path d="M11 12l9.5-9.5M18 7l2 2M15 10l2 2"/></svg>
+        <span>权限管理</span>
+      </a>
+    </div>
+    <div class="side-foot">
+      <div class="ver">辰光 Agent 平台 · v1.0</div>
+      <div class="copy">© 2026 Chenguang Technology</div>
+    </div>
+  </aside>
+
+<div class="main">
+<header class="topbar">
+      <div class="crumb"><a href="dashboard.html">工作台</a><span class="sep">/</span><a href="tools.html">工具管理</a><span class="sep">/</span><span>注册工具</span></div>
+      <div class="topbar-right">
+        <label class="search-box">
+          <svg class="icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+          <input placeholder="搜索资源、Agent、用户…">
+        </label>
+        <button class="icon-btn" id="sideToggle" title="折叠侧边栏">
+          <svg class="icon" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/></svg>
+        </button>
+        <button class="icon-btn" title="通知">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg>
+          <span class="ping"></span>
+        </button>
+        <div class="dropdown">
+          <div class="user-chip" id="userChip">
+            <div class="avatar tone-a">管</div>
+            <div>
+              <div class="u-name">admin</div>
+              <div class="u-role">超级管理员</div>
+            </div>
+            <svg class="caret icon" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
+          </div>
+          <div class="menu hidden" id="userMenu">
+            <a class="menu-item" href="dashboard.html"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>个人中心</a>
+            <a class="menu-item" data-demo-link href="#"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>系统设置</a>
+            <div class="menu-divider"></div>
+            <a class="menu-item danger" href="login.html"><svg class="icon" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg>退出登录</a>
+          </div>
+        </div>
+      </div>
+    </header>
+
+<main class="page">
+
+      <div class="page-head">
+        <div><h1 class="page-title">注册工具</h1><p class="page-desc">定义工具能力与 Function Calling 描述，供智能体调用</p></div>
+        <div class="actions">
+          <a class="btn btn-ghost" href="tools.html">取消</a>
+          <button class="btn btn-primary" data-demo="工具已注册">保存</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-bd">
+          <div class="fsection">
+            <div class="fsection-hd"><span class="idx">1</span><span class="ttl">基本信息</span></div>
+            <div class="form-grid">
+              <div class="field"><label class="label">工具名称<span class="req">*</span></label><input class="input" value="网页搜索"></div>
+              <div class="field"><label class="label">工具类型<span class="req">*</span></label><select class="select"><option>HTTP API</option><option>内置工具</option><option>自定义函数</option></select></div>
+              <div class="field span-2"><label class="label">工具描述</label><textarea class="textarea" rows="2">搜索互联网获取最新信息，返回标题、链接与摘要。</textarea></div>
+            </div>
+          </div>
+
+          <div class="fsection">
+            <div class="fsection-hd"><span class="idx">2</span><span class="ttl">HTTP API 配置</span></div>
+            <div class="form-grid">
+              <div class="field"><label class="label">请求方法</label><select class="select"><option>GET</option><option>POST</option><option>PUT</option><option>DELETE</option></select></div>
+              <div class="field"><label class="label">请求 URL</label><input class="input" value="https://api.example.com/search"></div>
+              <div class="field span-2"><label class="label">请求头</label><div class="flex gap-8 wrap"><span class="tag">Authorization: Bearer ***</span><span class="tag">Content-Type: application/json</span><span class="tag brand">+ 添加请求头</span></div></div>
+              <div class="field span-2">
+                <label class="label">请求参数</label>
+                <div class="table-wrap">
+                  <table class="data">
+                    <thead><tr><th>参数名</th><th>类型</th><th>必填</th><th>描述</th></tr></thead>
+                    <tbody>
+                      <tr><td class="mono">query</td><td>string</td><td><span class="badge b-info">必填</span></td><td>搜索关键词</td></tr>
+                      <tr><td class="mono">limit</td><td>number</td><td><span class="badge b-neutral">可选</span></td><td>返回数量</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+              <div class="field"><label class="label">结果字段</label><input class="input" value="data.results"></div>
+              <div class="field"><label class="label">错误字段</label><input class="input" value="error.message"></div>
+            </div>
+          </div>
+
+          <div class="fsection">
+            <div class="fsection-hd"><span class="idx">3</span><span class="ttl">Function 定义</span><span class="sub">OpenAI Function Calling 格式</span></div>
+            <div class="editor-pane"><pre>{
+  "name": "web_search",
+  "description": "搜索互联网获取信息",
+  "parameters": {
+    "type": "object",
+    "properties": {
+      "query": { "type": "string", "description": "搜索关键词" }
+    },
+    "required": ["query"]
+  }
+}</pre></div>
+          </div>
+
+          <div class="fsection">
+            <div class="fsection-hd"><span class="idx">4</span><span class="ttl">权限配置</span></div>
+            <div class="form-grid">
+              <div class="field"><label class="label">可用 Agent</label><select class="select"><option>全部 Agent</option><option>指定 Agent</option></select></div>
+              <div class="field"><label class="label">调用频率限制</label><div class="input-affix suffix"><input class="input" value="100"><span>次/分钟</span></div></div>
+              <div class="field"><label class="label">超时时间</label><div class="input-affix suffix"><input class="input" value="10"><span>秒</span></div></div>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <a class="btn btn-ghost" href="tools.html">取消</a>
+            <button class="btn btn-primary" data-demo="工具已注册">保存</button>
+          </div>
+        </div>
+      </div>
+
+</main>
+</div>
+</div>
+<div class="toast" id="toast"></div>
+<script src="assets/chenguang.js"></script>
+</body>
+</html>

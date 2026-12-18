@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>工作台 · 辰光 Agent</title>
+<link rel="stylesheet" href="assets/chenguang.css">
+</head>
+<body data-page="dashboard">
+<div class="app">
+  <aside class="sidebar">
+    <div class="side-head">
+      <svg class="logo-mark" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <defs><linearGradient id="logoG" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse"><stop stop-color="#5C93F7"/><stop offset="1" stop-color="#1F5FD6"/></linearGradient></defs>
+        <rect width="40" height="40" rx="11" fill="url(#logoG)"/>
+        <circle cx="20" cy="16.5" r="6" fill="#FFFFFF" opacity="0.95"/>
+        <path d="M8 26.5h24" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round"/>
+        <path d="M9 31h14" stroke="#FFFFFF" stroke-opacity="0.55" stroke-width="2.2" stroke-linecap="round"/>
+      </svg>
+      <div>
+        <div class="logo-name">辰光<span>Agent</span></div>
+        <div class="logo-sub">AI PLATFORM</div>
+      </div>
+    </div>
+    <div class="side-body">
+      <div class="side-label">概览</div>
+      <a class="side-link" data-nav="dashboard" href="dashboard.html">
+        <svg class="ico icon" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+        <span>工作台</span>
+      </a>
+      <div class="side-label">业务管理</div>
+      <a class="side-link" data-nav="agents" href="agents.html">
+        <svg class="ico icon" viewBox="0 0 24 24"><rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 8V4.5"/><circle cx="12" cy="3.4" r="1"/><circle cx="9" cy="13.5" r="1.2"/><circle cx="15" cy="13.5" r="1.2"/><path d="M9.5 17h5"/></svg>
+        <span>Agent 管理</span>
+      </a>
+      <a class="side-link" data-nav="models" href="models.html">
+        <svg class="ico icon" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9.5" y="9.5" width="5" height="5" rx="1"/><path d="M9 3v3M15 3v3M9 18v3M15 18v3M3 9h3M3 15h3M18 9h3M18 15h3"/></svg>
+        <span>模型管理</span>
+      </a>
+      <div class="side-sub"><a data-nav="providers" href="providers.html">供应商管理</a></div>
+      <a class="side-link" data-nav="prompts" href="prompts.html">
+        <svg class="ico icon" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h6"/></svg>
+        <span>Prompt 管理</span>
+      </a>
+      <a class="side-link" data-nav="knowledge" href="knowledge.html">
+        <svg class="ico icon" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+        <span>知识库</span>
+      </a>
+      <a class="side-link" data-nav="tools" href="tools.html">
+        <svg class="ico icon" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/><circle cx="9" cy="6" r="2.2"/><circle cx="15" cy="12" r="2.2"/><circle cx="7" cy="18" r="2.2"/></svg>
+        <span>工具管理</span>
+      </a>
+      <div class="side-label">运营分析</div>
+      <a class="side-link" data-nav="conversations" href="conversations.html">
+        <svg class="ico icon" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H8l-5 5V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        <span>对话日志</span>
+      </a>
+      <a class="side-link" data-nav="analytics" href="analytics.html">
+        <svg class="ico icon" viewBox="0 0 24 24"><path d="M3 3v18h18"/><rect x="7" y="11" width="3" height="6" rx="1"/><rect x="12" y="7" width="3" height="10" rx="1"/><rect x="17" y="13" width="3" height="4" rx="1"/></svg>
+        <span>数据统计</span>
+      </a>
+      <div class="side-label">系统管理</div>
+      <a class="side-link" data-nav="users" href="system-users.html">
+        <svg class="ico icon" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        <span>用户管理</span>
+      </a>
+      <a class="side-link" data-nav="roles" href="system-roles.html">
+        <svg class="ico icon" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        <span>角色权限</span>
+      </a>
+      <a class="side-link" data-nav="permissions" href="system-permissions.html">
+        <svg class="ico icon" viewBox="0 0 24 24"><circle cx="7.5" cy="15.5" r="4.5"/><path d="M11 12l9.5-9.5M18 7l2 2M15 10l2 2"/></svg>
+        <span>权限管理</span>
+      </a>
+    </div>
+    <div class="side-foot">
+      <div class="ver">辰光 Agent 平台 · v1.0</div>
+      <div class="copy">© 2026 Chenguang Technology</div>
+    </div>
+  </aside>
+
+  <div class="main">
+    <header class="topbar">
+      <div class="crumb"><a href="dashboard.html">工作台</a><span class="sep">/</span><span>总览</span></div>
+      <div class="topbar-right">
+        <label class="search-box">
+          <svg class="icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+          <input placeholder="搜索资源、Agent、用户…">
+        </label>
+        <button class="icon-btn" id="sideToggle" title="折叠侧边栏">
+          <svg class="icon" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/></svg>
+        </button>
+        <button class="icon-btn" title="通知">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg>
+          <span class="ping"></span>
+        </button>
+        <div class="dropdown">
+          <div class="user-chip" id="userChip">
+            <div class="avatar tone-a">管</div>
+            <div>
+              <div class="u-name">admin</div>
+              <div class="u-role">超级管理员</div>
+            </div>
+            <svg class="caret icon" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
+          </div>
+          <div class="menu hidden" id="userMenu">
+            <a class="menu-item" href="dashboard.html"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>个人中心</a>
+            <a class="menu-item" data-demo-link href="#"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>系统设置</a>
+            <div class="menu-divider"></div>
+            <a class="menu-item danger" href="login.html"><svg class="icon" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg>退出登录</a>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="page">
+      <div class="page-head">
+        <div>
+          <h1 class="page-title">工作台</h1>
+          <p class="page-desc">平台运行总览，掌握全局调用、费用与资源状态</p>
+        </div>
+        <div class="actions">
+          <div class="seg">
+            <button>今日</button>
+            <button class="active">7 天</button>
+            <button>30 天</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="stat-grid">
+        <div class="stat hero">
+          <span class="stat-label">今日调用量</span>
+          <div class="stat-value">12,847</div>
+          <div class="stat-delta"><span class="up flex items-center"><svg class="icon" viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9"/></svg>+12.5%</span><span class="muted">较昨日</span></div>
+          <div class="stat-icon"><svg class="icon" viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></div>
+        </div>
+        <div class="stat">
+          <span class="stat-label">Token 消耗</span>
+          <div class="stat-value">2.3<span class="unit">M</span></div>
+          <div class="stat-delta"><span class="up flex items-center"><svg class="icon" viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9"/></svg>+8.3%</span><span class="muted">较昨日</span></div>
+          <div class="stat-icon"><svg class="icon" viewBox="0 0 24 24"><path d="M12 2l9 5-9 5-9-5z"/><path d="M3 12l9 5 9-5"/><path d="M3 17l9 5 9-5"/></svg></div>
+        </div>
+        <div class="stat">
+          <span class="stat-label">费用估算</span>
+          <div class="stat-value">¥<span class="tabular">1,234</span></div>
+          <div class="stat-delta"><span class="up flex items-center"><svg class="icon" viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9"/></svg>+5.2%</span><span class="muted">较昨日</span></div>
+          <div class="stat-icon"><svg class="icon" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 12h.01M18 12h.01"/></svg></div>
+        </div>
+        <div class="stat">
+          <span class="stat-label">活跃 Agent</span>
+          <div class="stat-value">8<span class="unit">/ 12</span></div>
+          <div class="stat-delta"><span class="down flex items-center"><svg class="icon" viewBox="0 0 24 24"><path d="M7 7l10 10M8 17h9V8"/></svg>-1</span><span class="muted">较昨日</span></div>
+          <div class="stat-icon"><svg class="icon" viewBox="0 0 24 24"><rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 8V4.5"/><circle cx="12" cy="3.4" r="1"/><circle cx="9" cy="13.5" r="1.2"/><circle cx="15" cy="13.5" r="1.2"/><path d="M9.5 17h5"/></svg></div>
+        </div>
+      </div>
+
+      <div class="grid-2 mb-16">
+        <div class="card">
+          <div class="card-hd">
+            <span class="card-title">调用量趋势</span>
+            <span class="card-sub">最近 7 天</span>
+            <span class="right hint">单位：次</span>
+          </div>
+          <div class="card-bd">
+            <svg class="chart" viewBox="0 0 560 200" role="img" aria-label="调用量趋势折线图">
+              <defs><linearGradient id="area1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2E77F0" stop-opacity=".22"/><stop offset="1" stop-color="#2E77F0" stop-opacity="0"/></linearGradient></defs>
+              <line class="gridline" x1="8" y1="20" x2="552" y2="20"/><line class="gridline" x1="8" y1="60" x2="552" y2="60"/><line class="gridline" x1="8" y1="100" x2="552" y2="100"/><line class="gridline" x1="8" y1="140" x2="552" y2="140"/><line class="gridline" x1="8" y1="180" x2="552" y2="180"/>
+              <path class="series-area" d="M8 149 L98 97 L189 117 L280 67 L370 84 L461 31 L552 36 L552 180 L8 180 Z" fill="url(#area1)"/>
+              <path class="series-line" d="M8 149 L98 97 L189 117 L280 67 L370 84 L461 31 L552 36" stroke="#2E77F0"/>
+              <circle cx="552" cy="36" r="4" fill="#2E77F0" stroke="#fff" stroke-width="2"/>
+              <text class="axis-label" x="8" y="16">13K</text><text class="axis-label" x="8" y="56">12K</text><text class="axis-label" x="8" y="96">11K</text><text class="axis-label" x="8" y="136">10K</text><text class="axis-label" x="8" y="176">9K</text>
+              <text class="axis-label" x="8" y="196" text-anchor="middle">12-12</text><text class="axis-label" x="98" y="196" text-anchor="middle">12-13</text><text class="axis-label" x="189" y="196" text-anchor="middle">12-14</text><text class="axis-label" x="280" y="196" text-anchor="middle">12-15</text><text class="axis-label" x="370" y="196" text-anchor="middle">12-16</text><text class="axis-label" x="461" y="196" text-anchor="middle">12-17</text><text class="axis-label" x="552" y="196" text-anchor="middle">今日</text>
+            </svg>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-hd">
+            <span class="card-title">Token 消耗趋势</span>
+            <span class="card-sub">最近 7 天</span>
+            <div class="right legend">
+              <span class="legend-item"><span class="sw sw-c1"></span>输入</span>
+              <span class="legend-item"><span class="sw sw-c2"></span>输出</span>
+            </div>
+          </div>
+          <div class="card-bd">
+            <svg class="chart" viewBox="0 0 560 200" role="img" aria-label="Token消耗趋势折线图">
+              <line class="gridline" x1="8" y1="20" x2="552" y2="20"/><line class="gridline" x1="8" y1="60" x2="552" y2="60"/><line class="gridline" x1="8" y1="100" x2="552" y2="100"/><line class="gridline" x1="8" y1="140" x2="552" y2="140"/><line class="gridline" x1="8" y1="180" x2="552" y2="180"/>
+              <path class="series-line" d="M8 110 L98 90 L189 103 L280 78 L370 84 L461 58 L552 33" stroke="#2E77F0"/>
+              <path class="series-line" d="M8 154 L98 148 L189 151 L280 142 L370 145 L461 135 L552 126" stroke="#14A8A0"/>
+              <circle cx="552" cy="33" r="4" fill="#2E77F0" stroke="#fff" stroke-width="2"/>
+              <circle cx="552" cy="126" r="4" fill="#14A8A0" stroke="#fff" stroke-width="2"/>
+              <text class="axis-label" x="8" y="16">2.5M</text><text class="axis-label" x="8" y="56">2.0M</text><text class="axis-label" x="8" y="96">1.5M</text><text class="axis-label" x="8" y="136">1.0M</text><text class="axis-label" x="8" y="176">0.5M</text>
+              <text class="axis-label" x="8" y="196" text-anchor="middle">12-12</text><text class="axis-label" x="98" y="196" text-anchor="middle">12-13</text><text class="axis-label" x="189" y="196" text-anchor="middle">12-14</text><text class="axis-label" x="280" y="196" text-anchor="middle">12-15</text><text class="axis-label" x="370" y="196" text-anchor="middle">12-16</text><text class="axis-label" x="461" y="196" text-anchor="middle">12-17</text><text class="axis-label" x="552" y="196" text-anchor="middle">今日</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-2 aside mb-16">
+        <div class="card">
+          <div class="card-hd"><span class="card-title">Agent 调用排行</span><span class="card-sub">近 7 天</span><a class="right link" href="agents.html">查看全部</a></div>
+          <div>
+            <table class="data">
+              <thead><tr><th>#</th><th>Agent</th><th class="num">调用量</th><th class="num">成功率</th><th class="num">平均延迟</th></tr></thead>
+              <tbody>
+                <tr><td class="num">1</td><td><div class="cell-primary"><span class="cell-title">智能客服 Agent</span><span class="cell-sub">对话型 · 在线</span></div></td><td class="num">12,847</td><td class="num">98.5%</td><td class="num">1.2s</td></tr>
+                <tr><td class="num">2</td><td><div class="cell-primary"><span class="cell-title">代码审查 Agent</span><span class="cell-sub">工具型 · 在线</span></div></td><td class="num">8,234</td><td class="num">97.1%</td><td class="num">3.5s</td></tr>
+                <tr><td class="num">3</td><td><div class="cell-primary"><span class="cell-title">数据分析 Agent</span><span class="cell-sub">分析型 · 在线</span></div></td><td class="num">5,632</td><td class="num">95.2%</td><td class="num">5.8s</td></tr>
+                <tr><td class="num">4</td><td><div class="cell-primary"><span class="cell-title">翻译助手 Agent</span><span class="cell-sub">对话型 · 在线</span></div></td><td class="num">4,521</td><td class="num">99.1%</td><td class="num">0.8s</td></tr>
+                <tr><td class="num">5</td><td><div class="cell-primary"><span class="cell-title">内容生成 Agent</span><span class="cell-sub">创作型 · 在线</span></div></td><td class="num">3,876</td><td class="num">92.8%</td><td class="num">2.1s</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-hd"><span class="card-title">最近告警</span><a class="right link" data-demo-link href="#">全部告警</a></div>
+          <div class="card-bd">
+            <div class="flex flex-col">
+              <div class="alert-row"><span class="badge b-warn"><span class="dot"></span>警告</span><div class="alert-txt">邮件处理 Agent 错误率超过 10%<span class="alert-time">14:32 · 未处理</span></div></div>
+              <div class="alert-row"><span class="badge b-warn"><span class="dot"></span>警告</span><div class="alert-txt">Token 月度配额已使用 78%<span class="alert-time">13:15 · 未处理</span></div></div>
+              <div class="alert-row"><span class="badge b-info"><span class="dot"></span>信息</span><div class="alert-txt">产品知识库 RAG 索引更新完成<span class="alert-time">12:00 · 已处理</span></div></div>
+              <div class="alert-row"><span class="badge b-danger"><span class="dot"></span>严重</span><div class="alert-txt">数据分析 Agent 连接超时<span class="alert-time">11:30 · 已处理</span></div></div>
+              <div class="alert-row"><span class="badge b-info"><span class="dot"></span>信息</span><div class="alert-txt">系统自动备份完成<span class="alert-time">10:45 · 已处理</span></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-hd"><span class="card-title">资源用量</span><span class="card-sub">本月配额</span></div>
+        <div class="card-bd">
+          <div class="res-grid">
+            <div class="res"><div class="flex between mb-12"><span class="res-name">Token 月度配额</span><span class="res-val">780K <span class="muted">/ 1M</span></span></div><div class="progress"><span class="w-78"></span></div></div>
+            <div class="res"><div class="flex between mb-12"><span class="res-name">存储空间</span><span class="res-val">6.2 GB <span class="muted">/ 10 GB</span></span></div><div class="progress"><span class="w-62"></span></div></div>
+            <div class="res"><div class="flex between mb-12"><span class="res-name">并发连接数</span><span class="res-val">40 <span class="muted">/ 100</span></span></div><div class="progress"><span class="w-40"></span></div></div>
+            <div class="res"><div class="flex between mb-12"><span class="res-name">知识库数量</span><span class="res-val">5 <span class="muted">/ 20</span></span></div><div class="progress"><span class="w-25"></span></div></div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+<script src="assets/chenguang.js"></script>
+</body>
+</html>

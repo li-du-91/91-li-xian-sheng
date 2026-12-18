@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>知识库 · 辰光 Agent</title>
+<link rel="stylesheet" href="assets/chenguang.css">
+</head>
+<body data-page="knowledge">
+<div class="app">
+
+  <aside class="sidebar">
+    <div class="side-head">
+      <svg class="logo-mark" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <defs><linearGradient id="logoG" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse"><stop stop-color="#5C93F7"/><stop offset="1" stop-color="#1F5FD6"/></linearGradient></defs>
+        <rect width="40" height="40" rx="11" fill="url(#logoG)"/>
+        <circle cx="20" cy="16.5" r="6" fill="#FFFFFF" opacity="0.95"/>
+        <path d="M8 26.5h24" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round"/>
+        <path d="M9 31h14" stroke="#FFFFFF" stroke-opacity="0.55" stroke-width="2.2" stroke-linecap="round"/>
+      </svg>
+      <div>
+        <div class="logo-name">辰光<span>Agent</span></div>
+        <div class="logo-sub">AI PLATFORM</div>
+      </div>
+    </div>
+    <div class="side-body">
+      <div class="side-label">概览</div>
+      <a class="side-link" data-nav="dashboard" href="dashboard.html">
+        <svg class="ico icon" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+        <span>工作台</span>
+      </a>
+      <div class="side-label">业务管理</div>
+      <a class="side-link" data-nav="agents" href="agents.html">
+        <svg class="ico icon" viewBox="0 0 24 24"><rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 8V4.5"/><circle cx="12" cy="3.4" r="1"/><circle cx="9" cy="13.5" r="1.2"/><circle cx="15" cy="13.5" r="1.2"/><path d="M9.5 17h5"/></svg>
+        <span>Agent 管理</span>
+      </a>
+      <a class="side-link" data-nav="models" href="models.html">
+        <svg class="ico icon" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9.5" y="9.5" width="5" height="5" rx="1"/><path d="M9 3v3M15 3v3M9 18v3M15 18v3M3 9h3M3 15h3M18 9h3M18 15h3"/></svg>
+        <span>模型管理</span>
+      </a>
+      <div class="side-sub"><a data-nav="providers" href="providers.html">供应商管理</a></div>
+      <a class="side-link" data-nav="prompts" href="prompts.html">
+        <svg class="ico icon" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h6"/></svg>
+        <span>Prompt 管理</span>
+      </a>
+      <a class="side-link" data-nav="knowledge" href="knowledge.html">
+        <svg class="ico icon" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+        <span>知识库</span>
+      </a>
+      <a class="side-link" data-nav="tools" href="tools.html">
+        <svg class="ico icon" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/><circle cx="9" cy="6" r="2.2"/><circle cx="15" cy="12" r="2.2"/><circle cx="7" cy="18" r="2.2"/></svg>
+        <span>工具管理</span>
+      </a>
+      <div class="side-label">运营分析</div>
+      <a class="side-link" data-nav="conversations" href="conversations.html">
+        <svg class="ico icon" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H8l-5 5V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        <span>对话日志</span>
+      </a>
+      <a class="side-link" data-nav="analytics" href="analytics.html">
+        <svg class="ico icon" viewBox="0 0 24 24"><path d="M3 3v18h18"/><rect x="7" y="11" width="3" height="6" rx="1"/><rect x="12" y="7" width="3" height="10" rx="1"/><rect x="17" y="13" width="3" height="4" rx="1"/></svg>
+        <span>数据统计</span>
+      </a>
+      <div class="side-label">系统管理</div>
+      <a class="side-link" data-nav="users" href="system-users.html">
+        <svg class="ico icon" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        <span>用户管理</span>
+      </a>
+      <a class="side-link" data-nav="roles" href="system-roles.html">
+        <svg class="ico icon" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        <span>角色权限</span>
+      </a>
+      <a class="side-link" data-nav="permissions" href="system-permissions.html">
+        <svg class="ico icon" viewBox="0 0 24 24"><circle cx="7.5" cy="15.5" r="4.5"/><path d="M11 12l9.5-9.5M18 7l2 2M15 10l2 2"/></svg>
+        <span>权限管理</span>
+      </a>
+    </div>
+    <div class="side-foot">
+      <div class="ver">辰光 Agent 平台 · v1.0</div>
+      <div class="copy">© 2026 Chenguang Technology</div>
+    </div>
+  </aside>
+
+<div class="main">
+<header class="topbar">
+      <div class="crumb"><a href="dashboard.html">工作台</a><span class="sep">/</span><span>知识库</span></div>
+      <div class="topbar-right">
+        <label class="search-box">
+          <svg class="icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+          <input placeholder="搜索资源、Agent、用户…">
+        </label>
+        <button class="icon-btn" id="sideToggle" title="折叠侧边栏">
+          <svg class="icon" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/></svg>
+        </button>
+        <button class="icon-btn" title="通知">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg>
+          <span class="ping"></span>
+        </button>
+        <div class="dropdown">
+          <div class="user-chip" id="userChip">
+            <div class="avatar tone-a">管</div>
+            <div>
+              <div class="u-name">admin</div>
+              <div class="u-role">超级管理员</div>
+            </div>
+            <svg class="caret icon" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
+          </div>
+          <div class="menu hidden" id="userMenu">
+            <a class="menu-item" href="dashboard.html"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>个人中心</a>
+            <a class="menu-item" data-demo-link href="#"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>系统设置</a>
+            <div class="menu-divider"></div>
+            <a class="menu-item danger" href="login.html"><svg class="icon" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg>退出登录</a>
+          </div>
+        </div>
+      </div>
+    </header>
+
+<main class="page">
+
+      <div class="page-head">
+        <div><h1 class="page-title">知识库</h1><p class="page-desc">管理 RAG 知识库，完成文档上传、分段与检索配置</p></div>
+        <div class="actions"><button class="btn btn-primary" data-demo="创建知识库弹窗"><svg class="icon" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>创建知识库</button></div>
+      </div>
+
+      <div class="stat-grid mb-16">
+        <div class="stat"><span class="stat-label">知识库总数</span><div class="stat-value">8</div><div class="stat-delta"><span class="muted">已建知识库</span></div><div class="stat-icon"><svg class="icon" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></div></div>
+        <div class="stat"><span class="stat-label">文档总数</span><div class="stat-value">3,456</div><div class="stat-delta"><span class="muted">累计上传</span></div><div class="stat-icon"><svg class="icon" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg></div></div>
+        <div class="stat"><span class="stat-label">向量总数</span><div class="stat-value">156<span class="unit">K</span></div><div class="stat-delta"><span class="muted">已建立索引</span></div><div class="stat-icon"><svg class="icon" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></div></div>
+        <div class="stat"><span class="stat-label">存储空间</span><div class="stat-value">12.3<span class="unit">GB</span></div><div class="stat-delta"><span class="muted">文档占用</span></div><div class="stat-icon"><svg class="icon" viewBox="0 0 24 24"><path d="M22 12H2"/><path d="M5.5 5.5L2 12l3.5 6.5M18.5 5.5L22 12l-3.5 6.5"/></svg></div></div>
+      </div>
+
+      <div class="toolbar">
+        <label class="search-box"><svg class="icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><input placeholder="搜索知识库名称"></label>
+        <button class="filter">状态<svg class="icon" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>
+      </div>
+
+      <div class="card-grid">
+        <div class="kcard">
+          <div class="k-head">
+            <div class="k-ico"><svg class="icon" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></div>
+            <div class="grow"><div class="k-name">产品知识库</div><div class="k-desc">产品功能、版本与定价说明</div></div>
+            <span class="badge b-good"><span class="dot"></span>就绪</span>
+          </div>
+          <div class="k-meta"><div><b>1,247</b> 文档</div><div><b>45,678</b> 向量</div><div><b>2.3 GB</b></div></div>
+          <div class="k-foot"><span class="hint">关联 2 个 Agent</span><span class="right"><a class="btn btn-outline btn-sm" href="knowledge-documents.html">管理</a></span></div>
+        </div>
+        <div class="kcard">
+          <div class="k-head">
+            <div class="k-ico"><svg class="icon" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></div>
+            <div class="grow"><div class="k-name">客服 FAQ</div><div class="k-desc">高频问题与标准话术</div></div>
+            <span class="badge b-good"><span class="dot"></span>就绪</span>
+          </div>
+          <div class="k-meta"><div><b>856</b> 文档</div><div><b>12,340</b> 向量</div><div><b>156 MB</b></div></div>
+          <div class="k-foot"><span class="hint">关联 1 个 Agent</span><span class="right"><a class="btn btn-outline btn-sm" href="knowledge-documents.html">管理</a></span></div>
+        </div>
+        <div class="kcard">
+          <div class="k-head">
+            <div class="k-ico"><svg class="icon" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></div>
+            <div class="grow"><div class="k-name">技术文档</div><div class="k-desc">API 与集成开发指南</div></div>
+            <span class="badge b-info"><span class="dot"></span>索引中</span>
+          </div>
+          <div class="k-meta"><div><b>634</b> 文档</div><div><b>28,901</b> 向量</div><div><b>1.8 GB</b></div></div>
+          <div class="k-foot"><span class="hint">索引进度 78%</span><span class="right"><a class="btn btn-outline btn-sm" href="knowledge-documents.html">管理</a></span></div>
+        </div>
+        <div class="kcard">
+          <div class="k-head">
+            <div class="k-ico"><svg class="icon" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></div>
+            <div class="grow"><div class="k-name">营销素材</div><div class="k-desc">品牌文案与活动物料</div></div>
+            <span class="badge b-good"><span class="dot"></span>就绪</span>
+          </div>
+          <div class="k-meta"><div><b>423</b> 文档</div><div><b>19,234</b> 向量</div><div><b>5.6 GB</b></div></div>
+          <div class="k-foot"><span class="hint">关联 1 个 Agent</span><span class="right"><a class="btn btn-outline btn-sm" href="knowledge-documents.html">管理</a></span></div>
+        </div>
+        <div class="kcard">
+          <div class="k-head">
+            <div class="k-ico"><svg class="icon" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></div>
+            <div class="grow"><div class="k-name">法律条款</div><div class="k-desc">合规与隐私政策</div></div>
+            <span class="badge b-danger"><span class="dot"></span>错误</span>
+          </div>
+          <div class="k-meta"><div><b>234</b> 文档</div><div><b>8,765</b> 向量</div><div><b>89 MB</b></div></div>
+          <div class="k-foot"><span class="hint down">索引失败，需重试</span><span class="right"><a class="btn btn-outline btn-sm" href="knowledge-documents.html">管理</a></span></div>
+        </div>
+        <div class="kcard">
+          <div class="k-head">
+            <div class="k-ico"><svg class="icon" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></div>
+            <div class="grow"><div class="k-name">培训资料</div><div class="k-desc">员工入职与技能培训</div></div>
+            <span class="badge b-good"><span class="dot"></span>就绪</span>
+          </div>
+          <div class="k-meta"><div><b>567</b> 文档</div><div><b>23,456</b> 向量</div><div><b>1.2 GB</b></div></div>
+          <div class="k-foot"><span class="hint">关联 0 个 Agent</span><span class="right"><a class="btn btn-outline btn-sm" href="knowledge-documents.html">管理</a></span></div>
+        </div>
+        <div class="kcard">
+          <div class="k-head">
+            <div class="k-ico"><svg class="icon" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></div>
+            <div class="grow"><div class="k-name">行业报告</div><div class="k-desc">行业趋势与竞品分析</div></div>
+            <span class="badge b-good"><span class="dot"></span>就绪</span>
+          </div>
+          <div class="k-meta"><div><b>189</b> 文档</div><div><b>7,890</b> 向量</div><div><b>456 MB</b></div></div>
+          <div class="k-foot"><span class="hint">关联 1 个 Agent</span><span class="right"><a class="btn btn-outline btn-sm" href="knowledge-documents.html">管理</a></span></div>
+        </div>
+        <div class="kcard">
+          <div class="k-head">
+            <div class="k-ico"><svg class="icon" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></div>
+            <div class="grow"><div class="k-name">API 文档</div><div class="k-desc">平台开放接口说明</div></div>
+            <span class="badge b-neutral"><span class="dot"></span>空</span>
+          </div>
+          <div class="k-meta"><div><b>0</b> 文档</div><div><b>0</b> 向量</div><div><b>0 MB</b></div></div>
+          <div class="k-foot"><span class="hint">尚未上传文档</span><span class="right"><a class="btn btn-outline btn-sm" href="knowledge-documents.html">管理</a></span></div>
+        </div>
+      </div>
+
+</main>
+</div>
+</div>
+<div class="toast" id="toast"></div>
+<script src="assets/chenguang.js"></script>
+</body>
+</html>

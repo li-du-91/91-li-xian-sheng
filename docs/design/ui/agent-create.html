@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>创建 Agent · 辰光 Agent</title>
+<link rel="stylesheet" href="assets/chenguang.css">
+</head>
+<body data-page="agents">
+<div class="app">
+
+  <aside class="sidebar">
+    <div class="side-head">
+      <svg class="logo-mark" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <defs><linearGradient id="logoG" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse"><stop stop-color="#5C93F7"/><stop offset="1" stop-color="#1F5FD6"/></linearGradient></defs>
+        <rect width="40" height="40" rx="11" fill="url(#logoG)"/>
+        <circle cx="20" cy="16.5" r="6" fill="#FFFFFF" opacity="0.95"/>
+        <path d="M8 26.5h24" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round"/>
+        <path d="M9 31h14" stroke="#FFFFFF" stroke-opacity="0.55" stroke-width="2.2" stroke-linecap="round"/>
+      </svg>
+      <div>
+        <div class="logo-name">辰光<span>Agent</span></div>
+        <div class="logo-sub">AI PLATFORM</div>
+      </div>
+    </div>
+    <div class="side-body">
+      <div class="side-label">概览</div>
+      <a class="side-link" data-nav="dashboard" href="dashboard.html">
+        <svg class="ico icon" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+        <span>工作台</span>
+      </a>
+      <div class="side-label">业务管理</div>
+      <a class="side-link" data-nav="agents" href="agents.html">
+        <svg class="ico icon" viewBox="0 0 24 24"><rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 8V4.5"/><circle cx="12" cy="3.4" r="1"/><circle cx="9" cy="13.5" r="1.2"/><circle cx="15" cy="13.5" r="1.2"/><path d="M9.5 17h5"/></svg>
+        <span>Agent 管理</span>
+      </a>
+      <a class="side-link" data-nav="models" href="models.html">
+        <svg class="ico icon" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9.5" y="9.5" width="5" height="5" rx="1"/><path d="M9 3v3M15 3v3M9 18v3M15 18v3M3 9h3M3 15h3M18 9h3M18 15h3"/></svg>
+        <span>模型管理</span>
+      </a>
+      <div class="side-sub"><a data-nav="providers" href="providers.html">供应商管理</a></div>
+      <a class="side-link" data-nav="prompts" href="prompts.html">
+        <svg class="ico icon" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h6"/></svg>
+        <span>Prompt 管理</span>
+      </a>
+      <a class="side-link" data-nav="knowledge" href="knowledge.html">
+        <svg class="ico icon" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+        <span>知识库</span>
+      </a>
+      <a class="side-link" data-nav="tools" href="tools.html">
+        <svg class="ico icon" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/><circle cx="9" cy="6" r="2.2"/><circle cx="15" cy="12" r="2.2"/><circle cx="7" cy="18" r="2.2"/></svg>
+        <span>工具管理</span>
+      </a>
+      <div class="side-label">运营分析</div>
+      <a class="side-link" data-nav="conversations" href="conversations.html">
+        <svg class="ico icon" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H8l-5 5V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        <span>对话日志</span>
+      </a>
+      <a class="side-link" data-nav="analytics" href="analytics.html">
+        <svg class="ico icon" viewBox="0 0 24 24"><path d="M3 3v18h18"/><rect x="7" y="11" width="3" height="6" rx="1"/><rect x="12" y="7" width="3" height="10" rx="1"/><rect x="17" y="13" width="3" height="4" rx="1"/></svg>
+        <span>数据统计</span>
+      </a>
+      <div class="side-label">系统管理</div>
+      <a class="side-link" data-nav="users" href="system-users.html">
+        <svg class="ico icon" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        <span>用户管理</span>
+      </a>
+      <a class="side-link" data-nav="roles" href="system-roles.html">
+        <svg class="ico icon" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        <span>角色权限</span>
+      </a>
+      <a class="side-link" data-nav="permissions" href="system-permissions.html">
+        <svg class="ico icon" viewBox="0 0 24 24"><circle cx="7.5" cy="15.5" r="4.5"/><path d="M11 12l9.5-9.5M18 7l2 2M15 10l2 2"/></svg>
+        <span>权限管理</span>
+      </a>
+    </div>
+    <div class="side-foot">
+      <div class="ver">辰光 Agent 平台 · v1.0</div>
+      <div class="copy">© 2026 Chenguang Technology</div>
+    </div>
+  </aside>
+
+<div class="main">
+<header class="topbar">
+      <div class="crumb"><a href="dashboard.html">工作台</a><span class="sep">/</span><a href="agents.html">Agent 管理</a><span class="sep">/</span><span>创建 Agent</span></div>
+      <div class="topbar-right">
+        <label class="search-box">
+          <svg class="icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+          <input placeholder="搜索资源、Agent、用户…">
+        </label>
+        <button class="icon-btn" id="sideToggle" title="折叠侧边栏">
+          <svg class="icon" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/></svg>
+        </button>
+        <button class="icon-btn" title="通知">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg>
+          <span class="ping"></span>
+        </button>
+        <div class="dropdown">
+          <div class="user-chip" id="userChip">
+            <div class="avatar tone-a">管</div>
+            <div>
+              <div class="u-name">admin</div>
+              <div class="u-role">超级管理员</div>
+            </div>
+            <svg class="caret icon" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
+          </div>
+          <div class="menu hidden" id="userMenu">
+            <a class="menu-item" href="dashboard.html"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>个人中心</a>
+            <a class="menu-item" data-demo-link href="#"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>系统设置</a>
+            <div class="menu-divider"></div>
+            <a class="menu-item danger" href="login.html"><svg class="icon" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg>退出登录</a>
+          </div>
+        </div>
+      </div>
+    </header>
+
+<main class="page">
+
+      <div class="page-head">
+        <div><h1 class="page-title">创建 Agent</h1><p class="page-desc">配置模型、知识库与工具，编排一个智能体</p></div>
+        <div class="actions">
+          <a class="btn btn-ghost" href="agents.html">取消</a>
+          <button class="btn btn-outline" data-demo="草稿已保存">保存草稿</button>
+          <button class="btn btn-primary" data-demo="Agent 已发布">发布</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-bd">
+          <div class="fsection">
+            <div class="fsection-hd"><span class="idx">1</span><span class="ttl">基本信息</span><span class="sub">智能体的名称与定位</span></div>
+            <div class="form-grid">
+              <div class="field"><label class="label">Agent 名称<span class="req">*</span></label><input class="input" value="智能客服 Agent" placeholder="2-50 个字符"></div>
+              <div class="field"><label class="label">Agent 类型<span class="req">*</span></label><select class="select"><option>对话型</option><option>工具型</option><option>分析型</option><option>创作型</option><option>工作流</option></select></div>
+              <div class="field span-2"><label class="label">Agent 描述</label><textarea class="textarea" placeholder="描述智能体的用途与能力">处理客户咨询与常见问题解答，支持多轮对话与人工转接。</textarea></div>
+            </div>
+          </div>
+
+          <div class="fsection">
+            <div class="fsection-hd"><span class="idx">2</span><span class="ttl">模型配置</span><span class="sub">选择推理模型与参数</span></div>
+            <div class="form-grid">
+              <div class="field"><label class="label">模型选择<span class="req">*</span></label><select class="select"><option>GPT-4o (OpenAI)</option><option>Claude-3.5-Sonnet (Anthropic)</option><option>Qwen-72B-Chat (阿里云)</option></select></div>
+              <div class="field"><label class="label">系统提示词模板</label><select class="select"><option>客服对话模板</option><option>通用助手模板</option><option>自定义</option></select></div>
+              <div class="field"><label class="label">Temperature <span class="muted">0.7</span></label><input class="range" type="range" min="0" max="2" step="0.1" value="0.7"></div>
+              <div class="field"><label class="label">Top P <span class="muted">1.0</span></label><input class="range" type="range" min="0" max="1" step="0.1" value="1"></div>
+              <div class="field"><label class="label">Max Tokens</label><input class="input" value="4096"></div>
+              <div class="field"><label class="label">上下文窗口</label><input class="input" value="128K" disabled></div>
+              <div class="field span-2"><label class="label">系统提示词</label><textarea class="textarea" rows="4">你是辰光科技的智能客服人员，负责回答用户关于产品功能、价格与使用的问题。请保持友好、专业、准确，必要时引导用户转人工。</textarea></div>
+            </div>
+          </div>
+
+          <div class="fsection">
+            <div class="fsection-hd"><span class="idx">3</span><span class="ttl">知识库配置</span><span class="sub">可选，为智能体注入 RAG 能力</span></div>
+            <div class="form-grid">
+              <div class="field"><label class="label">启用 RAG</label><label class="switch"><input type="checkbox" checked><span class="track"></span></label></div>
+              <div class="field"><label class="label">检索策略</label><select class="select"><option>混合检索</option><option>向量检索</option><option>全文检索</option></select></div>
+              <div class="field"><label class="label">Top K</label><input class="input" value="5"></div>
+              <div class="field"><label class="label">相似度阈值</label><input class="input" value="0.7"></div>
+              <div class="field span-2"><label class="label">关联知识库</label><div class="chips"><span class="chip on">产品知识库</span><span class="chip on">客服 FAQ</span><span class="chip">技术文档</span><span class="chip">+ 添加</span></div></div>
+            </div>
+          </div>
+
+          <div class="fsection">
+            <div class="fsection-hd"><span class="idx">4</span><span class="ttl">工具配置</span><span class="sub">允许智能体调用外部工具</span></div>
+            <div class="form-grid">
+              <div class="field"><label class="label">启用工具调用</label><label class="switch"><input type="checkbox" checked><span class="track"></span></label></div>
+              <div class="field span-2"><label class="label">可用工具</label><div class="chips"><span class="chip on">网页搜索</span><span class="chip on">代码执行</span><span class="chip">天气查询</span><span class="chip">数据库查询</span></div></div>
+            </div>
+          </div>
+
+          <div class="fsection">
+            <div class="fsection-hd"><span class="idx">5</span><span class="ttl">高级配置</span><span class="sub">对话与超时行为</span></div>
+            <div class="form-grid">
+              <div class="field"><label class="label">对话轮数限制</label><input class="input" value="20"></div>
+              <div class="field"><label class="label">超时时间（秒）</label><input class="input" value="30"></div>
+              <div class="field span-2"><label class="label">开场白</label><textarea class="textarea" rows="2">你好！我是智能客服，有什么可以帮助你的？</textarea></div>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <a class="btn btn-ghost" href="agents.html">取消</a>
+            <button class="btn btn-outline" data-demo="草稿已保存">保存草稿</button>
+            <button class="btn btn-primary" data-demo="Agent 已发布">发布</button>
+          </div>
+        </div>
+      </div>
+
+</main>
+</div>
+</div>
+<div class="toast" id="toast"></div>
+<script src="assets/chenguang.js"></script>
+</body>
+</html>
