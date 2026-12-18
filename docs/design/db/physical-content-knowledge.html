@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>辰光 Agent 平台 · 物理模型 · 内容与知识库</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital@0;1&family=Inter:wght@400;500;600&family=Geist+Mono:wght@400;500;600&family=Noto+Serif:ital@0;1&family=Noto+Sans+SC:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing:border-box; margin:0; padding:0; }
+    :root { --paper:#f5f5f5; --ink:#2c3e50; --muted:#526579; --accent:#9a4f2a;
+      --sans:'Inter','Noto Sans SC','Microsoft YaHei',system-ui,sans-serif;
+      --serif:'Playfair Display','Noto Serif',serif; --mono:'Geist Mono',ui-monospace,monospace; }
+    body { font-family:var(--sans); background:var(--paper); color:var(--ink); min-height:100vh; display:flex; align-items:center; justify-content:center; padding:48px 32px; }
+    .frame { max-width:1280px; width:100%; min-width:0; } .diagram-container { width:100%; overflow-x:auto; }
+    .eyebrow { font-family:var(--mono); font-size:10px; letter-spacing:.18em; color:var(--muted); margin-bottom:8px; }
+    h1 { font-family:var(--serif); font-size:32px; font-weight:400; line-height:1.15; margin-bottom:24px; }
+    svg { width:100%; min-width:1280px; display:block; margin:0 auto; }
+    .svg-title { font-family:var(--serif); font-size:28px; fill:var(--ink); }
+    .subtitle,.legend { font-family:var(--sans); font-size:10px; fill:var(--muted); }
+    .table-name { font-family:var(--sans); font-size:12px; font-weight:600; fill:var(--ink); }
+    .column { font-family:var(--sans); font-size:12px; fill:var(--ink); }
+    .type,.index { font-family:var(--mono); font-size:9px; fill:var(--muted); }
+    .tag,.chip,.fk-label { font-family:var(--mono); font-size:8px; fill:var(--muted); }
+    .tag { letter-spacing:.12em; } .fk-label { letter-spacing:.04em; } .chip { fill:var(--ink); } .accent-text { fill:var(--accent); }
+    @media print { body{padding:0;} .diagram-container{overflow-x:visible;} svg{min-width:0;} }
+  </style>
+</head>
+<body>
+  <main class="frame">
+    <p class="eyebrow">CHENGUANG · PHYSICAL DATABASE SCHEMA</p>
+    <h1>物理模型 · 内容版本与知识库</h1>
+    <div class="diagram-container">
+      <svg viewBox="0 0 1280 720" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="physical-content-knowledge-title physical-content-knowledge-desc">
+        <title id="physical-content-knowledge-title">辰光 Agent 平台 · 内容与知识库物理模型</title>
+        <desc id="physical-content-knowledge-desc">Five MySQL tables show Prompt snapshots and a knowledge-base document hierarchy with four column-level cascading foreign keys and a highlighted document-to-segment delete.</desc>
+        <defs>
+          <marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0,8 3,0 6" fill="#526579"/></marker>
+          <marker id="arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0,8 3,0 6" fill="#9a4f2a"/></marker>
+        </defs>
+        <rect width="100%" height="100%" fill="#f5f5f5"/>
+        <text x="40" y="40" class="svg-title">Prompt 版本 × 知识库文档树</text>
+        <text x="40" y="64" class="subtitle">MySQL 8.4 · 5 tables · MinIO stores file objects; this schema stores metadata and text segments</text>
+
+        <!-- prompt_versions.prompt_id -> prompts.id -->
+        <path d="M 400,136 H 280" fill="none" stroke="#526579" marker-end="url(#arrow)"/>
+        <!-- documents.knowledge_base_id -> knowledge_bases.id -->
+        <path d="M 400,464 H 280" fill="none" stroke="#526579" marker-end="url(#arrow)"/>
+        <!-- segments.document_id -> documents.id; highlighted destructive delete -->
+        <path d="M 800,440 H 640" fill="none" stroke="#9a4f2a" stroke-width="1.2" marker-end="url(#arrow-accent)"/>
+        <!-- segments.knowledge_base_id -> knowledge_bases.id, routed around documents -->
+        <path d="M 1040,416 H 1072 Q 1080,416 1080,408 V 344 Q 1080,336 1072,336 H 32 Q 24,336 24,344 V 456 Q 24,464 32,464 H 40" fill="none" stroke="#526579" marker-end="url(#arrow)"/>
+
+        <rect x="284" y="116" width="112" height="12" rx="2" fill="#f5f5f5"/><text x="340" y="125" class="fk-label" text-anchor="middle">ON DELETE CASCADE</text>
+        <rect x="284" y="444" width="112" height="12" rx="2" fill="#f5f5f5"/><text x="340" y="453" class="fk-label" text-anchor="middle">ON DELETE CASCADE</text>
+        <rect x="640" y="420" width="112" height="12" rx="2" fill="#f5f5f5"/><text x="696" y="429" class="fk-label accent-text" text-anchor="middle">ON DELETE CASCADE</text>
+        <rect x="660" y="316" width="112" height="12" rx="2" fill="#f5f5f5"/><text x="716" y="325" class="fk-label" text-anchor="middle">ON DELETE CASCADE</text>
+
+        <!-- prompts -->
+        <rect x="40" y="96" width="240" height="220" rx="6" fill="#ffffff" stroke="#2c3e50"/>
+        <rect x="40" y="96" width="240" height="28" rx="6" fill="rgba(44,62,80,0.04)"/><rect x="40" y="116" width="240" height="8" fill="rgba(44,62,80,0.04)"/>
+        <line x1="40" y1="124" x2="280" y2="124" stroke="rgba(44,62,80,0.22)"/>
+        <text x="52" y="114" class="table-name">prompts</text><rect x="228" y="104" width="40" height="12" rx="2" fill="none" stroke="rgba(44,62,80,0.40)"/><text x="248" y="113" class="tag" text-anchor="middle">TABLE</text>
+        <rect x="40" y="124" width="240" height="24" fill="rgba(44,62,80,0.02)"/><text x="52" y="140" class="column">id</text><rect x="160" y="132" width="20" height="12" rx="2" fill="none" stroke="rgba(44,62,80,0.35)"/><text x="170" y="141" class="chip" text-anchor="middle">PK</text><text x="268" y="140" class="type" text-anchor="end">BIGINT</text>
+        <text x="52" y="164" class="column">name</text><text x="268" y="164" class="type" text-anchor="end">VARCHAR(200)</text>
+        <rect x="40" y="172" width="240" height="24" fill="rgba(44,62,80,0.02)"/><text x="52" y="188" class="column">category</text><text x="268" y="188" class="type" text-anchor="end">VARCHAR(50)</text>
+        <text x="52" y="212" class="column">tags</text><text x="268" y="212" class="type" text-anchor="end">JSON NULL</text>
+        <rect x="40" y="220" width="240" height="24" fill="rgba(44,62,80,0.02)"/><text x="52" y="236" class="column">content</text><text x="268" y="236" class="type" text-anchor="end">TEXT</text>
+        <text x="52" y="260" class="column">variables</text><text x="268" y="260" class="type" text-anchor="end">JSON NULL</text>
+        <rect x="40" y="268" width="240" height="24" fill="rgba(44,62,80,0.02)"/><text x="52" y="284" class="column">version</text><text x="268" y="284" class="type" text-anchor="end">VARCHAR(50)</text>
+        <text x="52" y="308" class="index">+ 5 more columns</text>
+
+        <!-- prompt_versions -->
+        <rect x="400" y="72" width="240" height="220" rx="6" fill="#ffffff" stroke="#2c3e50"/>
+        <rect x="400" y="72" width="240" height="28" rx="6" fill="rgba(44,62,80,0.04)"/><rect x="400" y="92" width="240" height="8" fill="rgba(44,62,80,0.04)"/>
+        <line x1="400" y1="100" x2="640" y2="100" stroke="rgba(44,62,80,0.22)"/>
+        <text x="412" y="90" class="table-name">prompt_versions</text><rect x="588" y="80" width="40" height="12" rx="2" fill="none" stroke="rgba(44,62,80,0.40)"/><text x="608" y="89" class="tag" text-anchor="middle">TABLE</text>
+        <rect x="400" y="100" width="240" height="24" fill="rgba(44,62,80,0.02)"/><text x="412" y="116" class="column">id</text><rect x="520" y="108" width="20" height="12" rx="2" fill="none" stroke="rgba(44,62,80,0.35)"/><text x="530" y="117" class="chip" text-anchor="middle">PK</text><text x="628" y="116" class="type" text-anchor="end">BIGINT</text>
+        <text x="412" y="140" class="column">prompt_id</text><rect x="520" y="132" width="20" height="12" rx="2" fill="none" stroke="rgba(44,62,80,0.35)"/><text x="530" y="141" class="chip" text-anchor="middle">FK</text><text x="628" y="140" class="type" text-anchor="end">BIGINT</text>
+        <rect x="400" y="148" width="240" height="24" fill="rgba(44,62,80,0.02)"/><text x="412" y="164" class="column">version</text><text x="628" y="164" class="type" text-anchor="end">VARCHAR(50)</text>
+        <text x="412" y="188" class="column">content</text><text x="628" y="188" class="type" text-anchor="end">TEXT</text>
+        <rect x="400" y="196" width="240" height="24" fill="rgba(44,62,80,0.02)"/><text x="412" y="212" class="column">is_current</text><text x="628" y="212" class="type" text-anchor="end">BOOLEAN</text>
+        <text x="412" y="236" class="column">published_by</text><text x="628" y="236" class="type" text-anchor="end">VARCHAR(100)</text>
+        <rect x="400" y="244" width="240" height="24" fill="rgba(44,62,80,0.02)"/><text x="412" y="260" class="column">published_at</text><text x="628" y="260" class="type" text-anchor="end">DATETIME NULL</text>
+        <text x="412" y="284" class="index">+ 3 more · UQ(prompt_id, version)</text>
+
+        <!-- knowledge_bases -->
+        <rect x="40" y="424" width="240" height="220" rx="6" fill="#ffffff" stroke="#2c3e50"/>
+        <rect x="40" y="424" width="240" height="28" rx="6" fill="rgba(44,62,80,0.04)"/><rect x="40" y="444" width="240" height="8" fill="rgba(44,62,80,0.04)"/>
+        <line x1="40" y1="452" x2="280" y2="452" stroke="rgba(44,62,80,0.22)"/>
+        <text x="52" y="442" class="table-name">knowledge_bases</text><rect x="228" y="432" width="40" height="12" rx="2" fill="none" stroke="rgba(44,62,80,0.40)"/><text x="248" y="441" class="tag" text-anchor="middle">TABLE</text>
+        <rect x="40" y="452" width="240" height="24" fill="rgba(44,62,80,0.02)"/><text x="52" y="468" class="column">id</text><rect x="160" y="460" width="20" height="12" rx="2" fill="none" stroke="rgba(44,62,80,0.35)"/><text x="170" y="469" class="chip" text-anchor="middle">PK</text><text x="268" y="468" class="type" text-anchor="end">BIGINT</text>
+        <text x="52" y="492" class="column">name</text><text x="268" y="492" class="type" text-anchor="end">VARCHAR(200)</text>
+        <rect x="40" y="500" width="240" height="24" fill="rgba(44,62,80,0.02)"/><text x="52" y="516" class="column">status</text><text x="268" y="516" class="type" text-anchor="end">VARCHAR(50)</text>
+        <text x="52" y="540" class="column">document_count</text><text x="268" y="540" class="type" text-anchor="end">INT</text>
+        <rect x="40" y="548" width="240" height="24" fill="rgba(44,62,80,0.02)"/><text x="52" y="564" class="column">segment_count</text><text x="268" y="564" class="type" text-anchor="end">INT</text>
+        <text x="52" y="588" class="column">embedding_model</text><text x="268" y="588" class="type" text-anchor="end">VARCHAR(100)</text>
+        <rect x="40" y="596" width="240" height="24" fill="rgba(44,62,80,0.02)"/><text x="52" y="612" class="column">chunk_size</text><text x="268" y="612" class="type" text-anchor="end">INT</text>
+        <text x="52" y="636" class="index">+ 9 more columns</text>
+
+        <!-- documents -->
+        <rect x="400" y="400" width="240" height="220" rx="6" fill="#ffffff" stroke="#2c3e50"/>
+        <rect x="400" y="400" width="240" height="28" rx="6" fill="rgba(44,62,80,0.04)"/><rect x="400" y="420" width="240" height="8" fill="rgba(44,62,80,0.04)"/>
+        <line x1="400" y1="428" x2="640" y2="428" stroke="rgba(44,62,80,0.22)"/>
+        <text x="412" y="418" class="table-name">documents</text><rect x="588" y="408" width="40" height="12" rx="2" fill="none" stroke="rgba(44,62,80,0.40)"/><text x="608" y="417" class="tag" text-anchor="middle">TABLE</text>
+        <rect x="400" y="428" width="240" height="24" fill="rgba(44,62,80,0.02)"/><text x="412" y="444" class="column">id</text><rect x="520" y="436" width="20" height="12" rx="2" fill="none" stroke="rgba(44,62,80,0.35)"/><text x="530" y="445" class="chip" text-anchor="middle">PK</text><text x="628" y="444" class="type" text-anchor="end">BIGINT</text>
+        <text x="412" y="468" class="column">knowledge_base_id</text><rect x="520" y="460" width="20" height="12" rx="2" fill="none" stroke="rgba(44,62,80,0.35)"/><text x="530" y="469" class="chip" text-anchor="middle">FK</text><text x="628" y="468" class="type" text-anchor="end">BIGINT</text>
+        <rect x="400" y="476" width="240" height="24" fill="rgba(44,62,80,0.02)"/><text x="412" y="492" class="column">file_name</text><text x="628" y="492" class="type" text-anchor="end">VARCHAR(500)</text>
+        <text x="412" y="516" class="column">file_type</text><text x="628" y="516" class="type" text-anchor="end">VARCHAR(50)</text>
+        <rect x="400" y="524" width="240" height="24" fill="rgba(44,62,80,0.02)"/><text x="412" y="540" class="column">minio_path</text><text x="628" y="540" class="type" text-anchor="end">VARCHAR(1000)</text>
+        <text x="412" y="564" class="column">status</text><text x="628" y="564" class="type" text-anchor="end">VARCHAR(50)</text>
+        <rect x="400" y="572" width="240" height="24" fill="rgba(44,62,80,0.02)"/><text x="412" y="588" class="column">segment_count</text><text x="628" y="588" class="type" text-anchor="end">INT</text>
+        <text x="412" y="612" class="index">+ 7 more columns</text>
+
+        <!-- segments: highlighted cascade child -->
+        <rect x="800" y="352" width="240" height="220" rx="6" fill="#ffffff" stroke="#2c3e50"/>
+        <rect x="800" y="352" width="240" height="28" rx="6" fill="rgba(154,79,42,0.08)"/><rect x="800" y="372" width="240" height="8" fill="rgba(154,79,42,0.08)"/>
+        <line x1="800" y1="380" x2="1040" y2="380" stroke="rgba(44,62,80,0.22)"/>
+        <text x="812" y="370" class="table-name">segments</text><rect x="988" y="360" width="40" height="12" rx="2" fill="none" stroke="rgba(44,62,80,0.40)"/><text x="1008" y="369" class="tag" text-anchor="middle">TABLE</text>
+        <rect x="800" y="380" width="240" height="24" fill="rgba(44,62,80,0.02)"/><text x="812" y="396" class="column">id</text><rect x="920" y="388" width="20" height="12" rx="2" fill="none" stroke="rgba(44,62,80,0.35)"/><text x="930" y="397" class="chip" text-anchor="middle">PK</text><text x="1028" y="396" class="type" text-anchor="end">BIGINT</text>
+        <text x="812" y="420" class="column">knowledge_base_id</text><rect x="920" y="412" width="20" height="12" rx="2" fill="none" stroke="rgba(44,62,80,0.35)"/><text x="930" y="421" class="chip" text-anchor="middle">FK</text><text x="1028" y="420" class="type" text-anchor="end">BIGINT</text>
+        <rect x="800" y="428" width="240" height="24" fill="rgba(44,62,80,0.02)"/><text x="812" y="444" class="column">document_id</text><rect x="920" y="436" width="20" height="12" rx="2" fill="none" stroke="rgba(44,62,80,0.35)"/><text x="930" y="445" class="chip" text-anchor="middle">FK</text><text x="1028" y="444" class="type" text-anchor="end">BIGINT</text>
+        <text x="812" y="468" class="column">position</text><text x="1028" y="468" class="type" text-anchor="end">INT</text>
+        <rect x="800" y="476" width="240" height="24" fill="rgba(44,62,80,0.02)"/><text x="812" y="492" class="column">content</text><text x="1028" y="492" class="type" text-anchor="end">TEXT</text>
+        <text x="812" y="516" class="column">token_count</text><text x="1028" y="516" class="type" text-anchor="end">INT</text>
+        <rect x="800" y="524" width="240" height="24" fill="rgba(44,62,80,0.02)"/><text x="812" y="540" class="column">hit_count</text><text x="1028" y="540" class="type" text-anchor="end">INT</text>
+        <text x="812" y="564" class="index">+ 3 more · UQ(document_id, position)</text>
+
+        <text x="1080" y="420" class="legend">CASCADE PATH</text>
+        <text x="1080" y="444" class="legend">knowledge_bases</text><text x="1080" y="464" class="legend">→ documents → segments</text>
+        <text x="1080" y="500" class="legend">Prompt deletion</text><text x="1080" y="520" class="legend">removes snapshots.</text>
+        <line x1="40" y1="664" x2="1240" y2="664" stroke="rgba(44,62,80,0.12)"/>
+        <text x="40" y="692" class="tag">LEGEND</text>
+        <rect x="120" y="680" width="20" height="12" rx="2" fill="none" stroke="rgba(44,62,80,0.35)"/><text x="130" y="689" class="chip" text-anchor="middle">FK</text><text x="148" y="689" class="legend">Column-level foreign key</text>
+        <line x1="400" y1="686" x2="440" y2="686" stroke="#526579"/><text x="452" y="689" class="legend">ON DELETE CASCADE</text>
+        <line x1="720" y1="686" x2="760" y2="686" stroke="#9a4f2a" stroke-width="1.2"/><text x="772" y="689" class="legend">Highlighted document → segment cascade</text>
+      </svg>
+    </div>
+  </main>
+</body>
+</html>

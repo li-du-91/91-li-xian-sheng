@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>辰光 Agent 平台 · 物理模型 · 模型与 Agent</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital@0;1&family=Inter:wght@400;500;600&family=Geist+Mono:wght@400;500;600&family=Noto+Serif:ital@0;1&family=Noto+Sans+SC:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing:border-box; margin:0; padding:0; }
+    :root { --paper:#f5f5f5; --ink:#2c3e50; --muted:#526579; --accent:#9a4f2a;
+      --sans:'Inter','Noto Sans SC','Microsoft YaHei',system-ui,sans-serif;
+      --serif:'Playfair Display','Noto Serif',serif; --mono:'Geist Mono',ui-monospace,monospace; }
+    body { font-family:var(--sans); background:var(--paper); color:var(--ink); min-height:100vh; display:flex; align-items:center; justify-content:center; padding:48px 32px; }
+    .frame { max-width:1280px; width:100%; min-width:0; } .diagram-container { width:100%; overflow-x:auto; }
+    .eyebrow { font-family:var(--mono); font-size:10px; letter-spacing:.18em; color:var(--muted); margin-bottom:8px; }
+    h1 { font-family:var(--serif); font-size:32px; font-weight:400; line-height:1.15; margin-bottom:24px; }
+    svg { width:100%; min-width:1280px; display:block; margin:0 auto; }
+    .svg-title { font-family:var(--serif); font-size:28px; fill:var(--ink); }
+    .subtitle,.legend { font-family:var(--sans); font-size:10px; fill:var(--muted); }
+    .table-name { font-family:var(--sans); font-size:12px; font-weight:600; fill:var(--ink); }
+    .column { font-family:var(--sans); font-size:12px; fill:var(--ink); }
+    .type,.index { font-family:var(--mono); font-size:9px; fill:var(--muted); }
+    .tag,.chip,.fk-label { font-family:var(--mono); font-size:8px; fill:var(--muted); }
+    .tag { letter-spacing:.12em; } .fk-label { letter-spacing:.04em; } .chip { fill:var(--ink); } .accent-text { fill:var(--accent); }
+    @media print { body{padding:0;} .diagram-container{overflow-x:visible;} svg{min-width:0;} }
+  </style>
+</head>
+<body>
+  <main class="frame">
+    <p class="eyebrow">CHENGUANG · PHYSICAL DATABASE SCHEMA</p>
+    <h1>物理模型 · 模型目录与 Agent 编排</h1>
+    <div class="diagram-container">
+      <svg viewBox="0 0 1280 720" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="physical-model-agent-title physical-model-agent-desc">
+        <title id="physical-model-agent-title">辰光 Agent 平台 · 模型与 Agent 物理模型</title>
+        <desc id="physical-model-agent-desc">Five MySQL tables show provider-owned models, nullable Agent model references, version snapshots, and standalone tools whose JSON references are not foreign keys.</desc>
+        <defs>
+          <marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0,8 3,0 6" fill="#526579"/></marker>
+          <marker id="arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0,8 3,0 6" fill="#9a4f2a"/></marker>
+        </defs>
+        <rect width="100%" height="100%" fill="#f5f5f5"/>
+        <text x="40" y="40" class="svg-title">模型目录 × Agent 编排</text>
+        <text x="40" y="64" class="subtitle">MySQL 8.4 · 5 tables · only model_id is a physical Agent reference</text>
+
+        <!-- models.provider_id -> model_providers.id -->
+        <path d="M 400,208 H 296 Q 288,208 288,200 V 144 Q 288,136 280,136" fill="none" stroke="#526579" marker-end="url(#arrow)"/>
+        <!-- agents.model_id -> models.id -->
+        <path d="M 800,232 H 768 Q 760,232 760,224 V 144 Q 760,136 752,136 H 640" fill="none" stroke="#526579" marker-end="url(#arrow)"/>
+        <!-- agent_versions.agent_id -> agents.id; highlighted destructive delete -->
+        <path d="M 1040,464 H 1072 Q 1080,464 1080,456 V 144 Q 1080,136 1072,136 H 1040" fill="none" stroke="#9a4f2a" stroke-width="1.2" marker-end="url(#arrow-accent)"/>
+
+        <rect x="288" y="188" width="112" height="12" rx="2" fill="#f5f5f5"/><text x="344" y="197" class="fk-label" text-anchor="middle">ON DELETE CASCADE</text>
+        <rect x="640" y="116" width="112" height="12" rx="2" fill="#f5f5f5"/><text x="696" y="125" class="fk-label" text-anchor="middle">ON DELETE SET NULL</text>
+        <rect x="960" y="344" width="112" height="12" rx="2" fill="#f5f5f5"/><text x="1016" y="353" class="fk-label accent-text" text-anchor="middle">ON DELETE CASCADE</text>
+
+        <!-- model_providers -->
+        <rect x="40" y="96" width="240" height="220" rx="6" fill="#ffffff" stroke="#2c3e50"/>
+        <rect x="40" y="96" width="240" height="28" rx="6" fill="rgba(44,62,80,0.04)"/><rect x="40" y="116" width="240" height="8" fill="rgba(44,62,80,0.04)"/>
+        <line x1="40" y1="124" x2="280" y2="124" stroke="rgba(44,62,80,0.22)"/>
+        <text x="52" y="114" class="table-name">model_providers</text><rect x="228" y="104" width="40" height="12" rx="2" fill="none" stroke="rgba(44,62,80,0.40)"/><text x="248" y="113" class="tag" text-anchor="middle">TABLE</text>
+        <rect x="40" y="124" width="240" height="24" fill="rgba(44,62,80,0.02)"/><text x="52" y="140" class="column">id</text><rect x="160" y="132" width="20" height="12" rx="2" fill="none" stroke="rgba(44,62,80,0.35)"/><text x="170" y="141" class="chip" text-anchor="middle">PK</text><text x="268" y="140" class="type" text-anchor="end">BIGINT</text>
+        <text x="52" y="164" class="column">name</text><rect x="160" y="156" width="20" height="12" rx="2" fill="none" stroke="rgba(44,62,80,0.35)"/><text x="170" y="165" class="chip" text-anchor="middle">UQ</text><text x="268" y="164" class="type" text-anchor="end">VARCHAR(100)</text>
+        <rect x="40" y="172" width="240" height="24" fill="rgba(44,62,80,0.02)"/><text x="52" y="188" class="column">type</text><text x="268" y="188" class="type" text-anchor="end">VARCHAR(50)</text>
+        <text x="52" y="212" class="column">status</text><text x="268" y="212" class="type" text-anchor="end">VARCHAR(50)</text>
+        <rect x="40" y="220" width="240" height="24" fill="rgba(44,62,80,0.02)"/><text x="52" y="236" class="column">endpoint</text><text x="268" y="236" class="type" text-anchor="end">VARCHAR(500)</text>
+        <text x="52" y="260" class="column">api_key</text><text x="268" y="260" class="type" text-anchor="end">TEXT NULL</text>
+        <rect x="40" y="268" width="240" height="24" fill="rgba(44,62,80,0.02)"/><text x="52" y="284" class="column">description</text><text x="268" y="284" class="type" text-anchor="end">VARCHAR(500)</text>
+        <text x="52" y="308" class="index">+ 2 timestamp columns</text>
+
+        <!-- models -->
+        <rect x="400" y="96" width="240" height="220" rx="6" fill="#ffffff" stroke="#2c3e50"/>
+        <rect x="400" y="96" width="240" height="28" rx="6" fill="rgba(44,62,80,0.04)"/><rect x="400" y="116" width="240" height="8" fill="rgba(44,62,80,0.04)"/>
+        <line x1="400" y1="124" x2="640" y2="124" stroke="rgba(44,62,80,0.22)"/>
+        <text x="412" y="114" class="table-name">models</text><rect x="588" y="104" width="40" height="12" rx="2" fill="none" stroke="rgba(44,62,80,0.40)"/><text x="608" y="113" class="tag" text-anchor="middle">TABLE</text>
+        <rect x="400" y="124" width="240" height="24" fill="rgba(44,62,80,0.02)"/><text x="412" y="140" class="column">id</text><rect x="520" y="132" width="20" height="12" rx="2" fill="none" stroke="rgba(44,62,80,0.35)"/><text x="530" y="141" class="chip" text-anchor="middle">PK</text><text x="628" y="140" class="type" text-anchor="end">BIGINT</text>
+        <text x="412" y="164" class="column">name</text><text x="628" y="164" class="type" text-anchor="end">VARCHAR(100)</text>
+        <rect x="400" y="172" width="240" height="24" fill="rgba(44,62,80,0.02)"/><text x="412" y="188" class="column">model_id</text><rect x="520" y="180" width="20" height="12" rx="2" fill="none" stroke="rgba(44,62,80,0.35)"/><text x="530" y="189" class="chip" text-anchor="middle">UQ</text><text x="628" y="188" class="type" text-anchor="end">VARCHAR(100)</text>
+        <text x="412" y="212" class="column">provider_id</text><rect x="520" y="204" width="20" height="12" rx="2" fill="none" stroke="rgba(44,62,80,0.35)"/><text x="530" y="213" class="chip" text-anchor="middle">FK</text><text x="628" y="212" class="type" text-anchor="end">BIGINT</text>
+        <rect x="400" y="220" width="240" height="24" fill="rgba(44,62,80,0.02)"/><text x="412" y="236" class="column">context_length</text><text x="628" y="236" class="type" text-anchor="end">INT</text>
+        <text x="412" y="260" class="column">status</text><text x="628" y="260" class="type" text-anchor="end">VARCHAR(50)</text>
+        <rect x="400" y="268" width="240" height="24" fill="rgba(44,62,80,0.02)"/><text x="412" y="284" class="column">is_default</text><text x="628" y="284" class="type" text-anchor="end">BOOLEAN</text>
+        <text x="412" y="308" class="index">+ 7 more columns</text>
+
+        <!-- agents -->
+        <rect x="800" y="96" width="240" height="220" rx="6" fill="#ffffff" stroke="#2c3e50"/>
+        <rect x="800" y="96" width="240" height="28" rx="6" fill="rgba(44,62,80,0.04)"/><rect x="800" y="116" width="240" height="8" fill="rgba(44,62,80,0.04)"/>
+        <line x1="800" y1="124" x2="1040" y2="124" stroke="rgba(44,62,80,0.22)"/>
+        <text x="812" y="114" class="table-name">agents</text><rect x="988" y="104" width="40" height="12" rx="2" fill="none" stroke="rgba(44,62,80,0.40)"/><text x="1008" y="113" class="tag" text-anchor="middle">TABLE</text>
+        <rect x="800" y="124" width="240" height="24" fill="rgba(44,62,80,0.02)"/><text x="812" y="140" class="column">id</text><rect x="920" y="132" width="20" height="12" rx="2" fill="none" stroke="rgba(44,62,80,0.35)"/><text x="930" y="141" class="chip" text-anchor="middle">PK</text><text x="1028" y="140" class="type" text-anchor="end">BIGINT</text>
+        <text x="812" y="164" class="column">name</text><text x="1028" y="164" class="type" text-anchor="end">VARCHAR(200)</text>
+        <rect x="800" y="172" width="240" height="24" fill="rgba(44,62,80,0.02)"/><text x="812" y="188" class="column">type</text><text x="1028" y="188" class="type" text-anchor="end">VARCHAR(50)</text>
+        <text x="812" y="212" class="column">status</text><text x="1028" y="212" class="type" text-anchor="end">VARCHAR(50)</text>
+        <rect x="800" y="220" width="240" height="24" fill="rgba(44,62,80,0.02)"/><text x="812" y="236" class="column">model_id</text><rect x="920" y="228" width="20" height="12" rx="2" fill="none" stroke="rgba(44,62,80,0.35)"/><text x="930" y="237" class="chip" text-anchor="middle">FK</text><text x="1028" y="236" class="type" text-anchor="end">BIGINT NULL</text>
+        <text x="812" y="260" class="column">config</text><text x="1028" y="260" class="type" text-anchor="end">JSON NULL</text>
+        <rect x="800" y="268" width="240" height="24" fill="rgba(44,62,80,0.02)"/><text x="812" y="284" class="column">version</text><text x="1028" y="284" class="type" text-anchor="end">VARCHAR(50)</text>
+        <text x="812" y="308" class="index">+ 6 more columns</text>
+
+        <!-- tools: intentionally no FK connector -->
+        <rect x="400" y="400" width="240" height="220" rx="6" fill="#ffffff" stroke="#2c3e50"/>
+        <rect x="400" y="400" width="240" height="28" rx="6" fill="rgba(44,62,80,0.04)"/><rect x="400" y="420" width="240" height="8" fill="rgba(44,62,80,0.04)"/>
+        <line x1="400" y1="428" x2="640" y2="428" stroke="rgba(44,62,80,0.22)"/>
+        <text x="412" y="418" class="table-name">tools</text><rect x="588" y="408" width="40" height="12" rx="2" fill="none" stroke="rgba(44,62,80,0.40)"/><text x="608" y="417" class="tag" text-anchor="middle">TABLE</text>
+        <rect x="400" y="428" width="240" height="24" fill="rgba(44,62,80,0.02)"/><text x="412" y="444" class="column">id</text><rect x="520" y="436" width="20" height="12" rx="2" fill="none" stroke="rgba(44,62,80,0.35)"/><text x="530" y="445" class="chip" text-anchor="middle">PK</text><text x="628" y="444" class="type" text-anchor="end">BIGINT</text>
+        <text x="412" y="468" class="column">name</text><rect x="520" y="460" width="20" height="12" rx="2" fill="none" stroke="rgba(44,62,80,0.35)"/><text x="530" y="469" class="chip" text-anchor="middle">UQ</text><text x="628" y="468" class="type" text-anchor="end">VARCHAR(200)</text>
+        <rect x="400" y="476" width="240" height="24" fill="rgba(44,62,80,0.02)"/><text x="412" y="492" class="column">type</text><text x="628" y="492" class="type" text-anchor="end">VARCHAR(50)</text>
+        <text x="412" y="516" class="column">status</text><text x="628" y="516" class="type" text-anchor="end">VARCHAR(50)</text>
+        <rect x="400" y="524" width="240" height="24" fill="rgba(44,62,80,0.02)"/><text x="412" y="540" class="column">config</text><text x="628" y="540" class="type" text-anchor="end">JSON NULL</text>
+        <text x="412" y="564" class="column">function_definition</text><text x="628" y="564" class="type" text-anchor="end">JSON NULL</text>
+        <rect x="400" y="572" width="240" height="24" fill="rgba(44,62,80,0.02)"/><text x="412" y="588" class="column">success_rate</text><text x="628" y="588" class="type" text-anchor="end">DECIMAL(5,2)</text>
+        <text x="412" y="612" class="index">+ 6 more columns</text>
+
+        <!-- agent_versions: highlighted cascade child -->
+        <rect x="800" y="400" width="240" height="196" rx="6" fill="#ffffff" stroke="#2c3e50"/>
+        <rect x="800" y="400" width="240" height="28" rx="6" fill="rgba(154,79,42,0.08)"/><rect x="800" y="420" width="240" height="8" fill="rgba(154,79,42,0.08)"/>
+        <line x1="800" y1="428" x2="1040" y2="428" stroke="rgba(44,62,80,0.22)"/>
+        <text x="812" y="418" class="table-name">agent_versions</text><rect x="988" y="408" width="40" height="12" rx="2" fill="none" stroke="rgba(44,62,80,0.40)"/><text x="1008" y="417" class="tag" text-anchor="middle">TABLE</text>
+        <rect x="800" y="428" width="240" height="24" fill="rgba(44,62,80,0.02)"/><text x="812" y="444" class="column">id</text><rect x="920" y="436" width="20" height="12" rx="2" fill="none" stroke="rgba(44,62,80,0.35)"/><text x="930" y="445" class="chip" text-anchor="middle">PK</text><text x="1028" y="444" class="type" text-anchor="end">BIGINT</text>
+        <text x="812" y="468" class="column">agent_id</text><rect x="920" y="460" width="20" height="12" rx="2" fill="none" stroke="rgba(44,62,80,0.35)"/><text x="930" y="469" class="chip" text-anchor="middle">FK</text><text x="1028" y="468" class="type" text-anchor="end">BIGINT</text>
+        <rect x="800" y="476" width="240" height="24" fill="rgba(44,62,80,0.02)"/><text x="812" y="492" class="column">version</text><text x="1028" y="492" class="type" text-anchor="end">VARCHAR(50)</text>
+        <text x="812" y="516" class="column">config</text><text x="1028" y="516" class="type" text-anchor="end">JSON NULL</text>
+        <rect x="800" y="524" width="240" height="24" fill="rgba(44,62,80,0.02)"/><text x="812" y="540" class="column">is_current</text><text x="1028" y="540" class="type" text-anchor="end">BOOLEAN</text>
+        <text x="812" y="564" class="column">published_at</text><text x="1028" y="564" class="type" text-anchor="end">DATETIME NULL</text>
+        <rect x="800" y="572" width="240" height="24" fill="rgba(44,62,80,0.02)"/><text x="812" y="588" class="index">+ 4 more columns · UQ(agent_id, version)</text>
+
+        <text x="40" y="424" class="legend">NO PHYSICAL FK</text>
+        <text x="40" y="448" class="legend">agents.config.prompt / config.rag / config.tools</text>
+        <text x="40" y="468" class="legend">are JSON logical references, validated by services.</text>
+        <text x="40" y="500" class="legend">Deleting a model sets agents.model_id to NULL.</text>
+        <text x="40" y="520" class="legend">Deleting an Agent removes its version snapshots.</text>
+        <line x1="40" y1="640" x2="1240" y2="640" stroke="rgba(44,62,80,0.12)"/>
+        <text x="40" y="664" class="tag">LEGEND</text>
+        <rect x="120" y="652" width="20" height="12" rx="2" fill="none" stroke="rgba(44,62,80,0.35)"/><text x="130" y="661" class="chip" text-anchor="middle">FK</text><text x="148" y="661" class="legend">Column-level foreign key</text>
+        <line x1="400" y1="658" x2="440" y2="658" stroke="#526579"/><text x="452" y="661" class="legend">CASCADE / SET NULL</text>
+        <line x1="720" y1="658" x2="760" y2="658" stroke="#9a4f2a" stroke-width="1.2"/><text x="772" y="661" class="legend">Highlighted destructive delete</text>
+        <text x="40" y="696" class="legend">SQLite uses INTEGER primary keys and NUMERIC decimals; see script_sqlite.sql.</text>
+      </svg>
+    </div>
+  </main>
+</body>
+</html>
